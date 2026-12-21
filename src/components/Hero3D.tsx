@@ -28,7 +28,7 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 4.5;
+    camera.position.z = 5.8;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
@@ -36,6 +36,7 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
     container.appendChild(renderer.domElement);
 
     const group = new THREE.Group();
+    group.scale.setScalar(0.88);
     scene.add(group);
 
     const wireColor = light ? 0x60a5fa : 0x1d4ed8;
