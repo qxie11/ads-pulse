@@ -28,7 +28,7 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 4.4;
+    camera.position.z = 4.5;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
@@ -43,6 +43,7 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
     const accentColor = light ? 0x93c5fd : 0x2563eb;
 
     if (variant === "globe") {
+      // Global 35+ markets sphere
       const ico = new THREE.Mesh(
         new THREE.IcosahedronGeometry(1.35, 2),
         new THREE.MeshBasicMaterial({ color: wireColor, wireframe: true, transparent: true, opacity: 0.25 })
@@ -71,57 +72,99 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
       ring.rotation.y = Math.PI / 6;
       group.add(ring);
     } else if (variant === "prism") {
-      const cone = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 1.35, 2.2, 6, 3),
+      // Services: 5-stage acquisition & conversion funnel
+      const radii = [1.45, 1.18, 0.92, 0.68, 0.44];
+      radii.forEach((r, idx) => {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(r, 0.035, 12, 64),
+          new THREE.MeshBasicMaterial({
+            color: idx === 4 ? accentColor : wireColor,
+            wireframe: idx < 3,
+            transparent: true,
+            opacity: 0.35 + idx * 0.14,
+          })
+        );
+        ring.rotation.x = Math.PI / 2.2;
+        ring.position.y = 1.0 - idx * 0.5;
+        group.add(ring);
+      });
+    } else if (variant === "octahedron") {
+      // About: Core + 4 orbiting EU legal entities (DE, PL, CZ, IT)
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.95, 1),
         new THREE.MeshBasicMaterial({ color: wireColor, wireframe: true, transparent: true, opacity: 0.45 })
       );
-      group.add(cone);
-      const ring1 = new THREE.Mesh(
-        new THREE.TorusGeometry(1.6, 0.015, 16, 90),
-        new THREE.MeshBasicMaterial({ color: accentColor, transparent: true, opacity: 0.6 })
-      );
-      ring1.rotation.x = Math.PI / 3;
-      group.add(ring1);
-    } else if (variant === "octahedron") {
-      const outer = new THREE.Mesh(
-        new THREE.OctahedronGeometry(1.5, 1),
-        new THREE.MeshBasicMaterial({ color: wireColor, wireframe: true, transparent: true, opacity: 0.35 })
-      );
-      const inner = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.85, 0),
-        new THREE.MeshBasicMaterial({ color: accentColor, wireframe: true, transparent: true, opacity: 0.7 })
-      );
-      group.add(outer, inner);
-    } else if (variant === "torus") {
-      const knot = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(1.05, 0.32, 96, 16),
-        new THREE.MeshBasicMaterial({ color: wireColor, wireframe: true, transparent: true, opacity: 0.38 })
-      );
-      group.add(knot);
-    } else if (variant === "helix") {
-      const count = 240;
-      const pos = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        const t = (i / count) * Math.PI * 6;
-        const strand = i % 2 === 0 ? 1 : -1;
-        pos[i * 3] = Math.cos(t) * 1.1 * strand;
-        pos[i * 3 + 1] = (i / count - 0.5) * 2.8;
-        pos[i * 3 + 2] = Math.sin(t) * 1.1 * strand;
+      group.add(core);
+      for (let i = 0; i < 4; i++) {
+        const angle = (i * Math.PI) / 2;
+        const node = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.24, 0),
+          new THREE.MeshBasicMaterial({ color: accentColor, wireframe: true, transparent: true, opacity: 0.85 })
+        );
+        node.position.set(Math.cos(angle) * 1.65, Math.sin(angle) * 0.45, Math.sin(angle) * 1.65);
+        group.add(node);
       }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      group.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: accentColor, size: 0.065, transparent: true, opacity: 0.9 })));
+    } else if (variant === "torus") {
+      // Markets: 5 interconnected regional hubs (EU, CIS, LATAM, SEA, MENA)
+      const hubs = [
+        [0, 0.9, 0],
+        [-1.3, 0.2, 0.6],
+        [1.3, 0.2, 0.6],
+        [-0.8, -0.9, -0.6],
+        [0.8, -0.9, -0.6],
+      ];
+      hubs.forEach(([x, y, z]) => {
+        const sphere = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.26, 1),
+          new THREE.MeshBasicMaterial({ color: accentColor, wireframe: true, transparent: true, opacity: 0.85 })
+        );
+        sphere.position.set(x, y, z);
+        group.add(sphere);
+      });
+      const linePoints: THREE.Vector3[] = [];
+      for (let i = 0; i < hubs.length; i++) {
+        for (let j = i + 1; j < hubs.length; j++) {
+          linePoints.push(new THREE.Vector3(...hubs[i]), new THREE.Vector3(...hubs[j]));
+        }
+      }
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+      group.add(
+        new THREE.LineSegments(
+          lineGeo,
+          new THREE.LineBasicMaterial({ color: wireColor, transparent: true, opacity: 0.45 })
+        )
+      );
+    } else if (variant === "helix") {
+      // Cases: 3D ascending performance & ROAS growth bars
+      const heights = [0.6, 0.95, 1.35, 1.75, 2.2];
+      heights.forEach((h, idx) => {
+        const bar = new THREE.Mesh(
+          new THREE.BoxGeometry(0.32, h, 0.32),
+          new THREE.MeshBasicMaterial({
+            color: idx === heights.length - 1 ? accentColor : wireColor,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.4 + idx * 0.12,
+          })
+        );
+        bar.position.set((idx - 2) * 0.55, h / 2 - 1.1, 0);
+        group.add(bar);
+      });
     } else if (variant === "cube") {
-      const box1 = new THREE.Mesh(
-        new THREE.BoxGeometry(1.8, 1.8, 1.8, 3, 3, 3),
-        new THREE.MeshBasicMaterial({ color: wireColor, wireframe: true, transparent: true, opacity: 0.35 })
-      );
-      const box2 = new THREE.Mesh(
-        new THREE.BoxGeometry(1.0, 1.0, 1.0, 2, 2, 2),
-        new THREE.MeshBasicMaterial({ color: accentColor, wireframe: true, transparent: true, opacity: 0.75 })
-      );
-      box2.rotation.set(0.5, 0.5, 0);
-      group.add(box1, box2);
+      // Contact: Ads Pulse signal rings
+      [0.5, 0.95, 1.4, 1.85].forEach((r, idx) => {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(r, 0.025, 12, 72),
+          new THREE.MeshBasicMaterial({
+            color: idx % 2 === 0 ? accentColor : wireColor,
+            transparent: true,
+            opacity: 0.75 - idx * 0.12,
+          })
+        );
+        ring.rotation.x = Math.PI / 3 + idx * 0.15;
+        ring.rotation.y = idx * 0.25;
+        group.add(ring);
+      });
     }
 
     let mouseX = 0;
