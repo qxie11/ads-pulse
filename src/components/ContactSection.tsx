@@ -119,12 +119,13 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
 
                   <motion.button
                     type="submit"
-                    whileHover={{ y: -2, scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-800 hover:shadow-lg"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ y: 2 }}
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_5px_0_#040A14,0_12px_24px_-6px_rgba(10,22,40,0.4)] transition-all hover:bg-navy-800 active:shadow-[0_2px_0_#040A14]"
                   >
+                    <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                     {dict.contact.submit}
-                    <Send className="h-4 w-4 text-blue-300" />
+                    <Send className="h-4 w-4 text-blue-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </motion.button>
                 </form>
               )}

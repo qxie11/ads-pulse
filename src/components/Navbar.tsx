@@ -101,10 +101,10 @@ export function Navbar({ locale, dict }: NavbarProps) {
 
           <Link
             href={`/${locale}/contact`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-navy-800"
+            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-navy px-4 py-2 text-sm font-semibold text-white shadow-[0_4px_0_#040A14] transition-all duration-150 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-[0_5px_0_#040A14] active:translate-y-0.5 active:shadow-[0_1px_0_#040A14]"
           >
             {dict.nav.cta}
-            <ArrowUpRight className="h-4 w-4 text-blue-300" />
+            <ArrowUpRight className="h-4 w-4 text-blue-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 

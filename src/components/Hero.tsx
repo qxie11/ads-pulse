@@ -43,14 +43,15 @@ export function Hero({ locale, dict }: HeroProps) {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href={`/${locale}/contact`}
-                className="group inline-flex items-center gap-2 rounded-lg bg-navy px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-navy-800 hover:shadow-[0_12px_28px_-8px_rgba(10,22,40,0.45)]"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_6px_0_#040A14,0_14px_28px_-6px_rgba(10,22,40,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-[0_8px_0_#040A14,0_18px_32px_-6px_rgba(29,78,216,0.4)] active:translate-y-1 active:shadow-[0_2px_0_#040A14]"
               >
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 {dict.hero.primaryCta}
                 <ArrowRight className="h-4 w-4 text-blue-300 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 href={`/${locale}/services`}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:bg-surface hover:shadow-md"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-navy shadow-[0_5px_0_#CBD5E1,0_10px_20px_-8px_rgba(10,22,40,0.15)] transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-surface hover:shadow-[0_7px_0_#93C5FD,0_14px_24px_-8px_rgba(29,78,216,0.2)] active:translate-y-1 active:shadow-[0_2px_0_#CBD5E1]"
               >
                 {dict.hero.secondaryCta}
               </Link>
