@@ -19,6 +19,7 @@ export default async function MarketsPage({
         eyebrow={dict.nav.markets}
         title={dict.pages.marketsTitle}
         subtitle={dict.pages.marketsSubtitle}
+        variant="torus"
       />
       <Markets dict={dict} />
       <ContactSection dict={dict} />

@@ -19,6 +19,7 @@ export default async function AboutPage({
         eyebrow={dict.nav.about}
         title={dict.pages.aboutTitle}
         subtitle={dict.pages.aboutSubtitle}
+        variant="octahedron"
       />
       <Philosophy dict={dict} />
       <ContactSection dict={dict} />

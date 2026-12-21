@@ -18,6 +18,7 @@ export default async function ContactPage({
         eyebrow={dict.nav.contact}
         title={dict.pages.contactTitle}
         subtitle={dict.pages.contactSubtitle}
+        variant="cube"
       />
       <ContactSection dict={dict} />
     </>

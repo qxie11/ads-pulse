@@ -1,14 +1,20 @@
 "use client";
 
-import { Hero3D } from "@/components/Hero3D";
+import { Hero3D, type Hero3DVariant } from "@/components/Hero3D";
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   subtitle: string;
+  variant?: Hero3DVariant;
 }
 
-export function PageHero({ eyebrow, title, subtitle }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  variant = "prism",
+}: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-slate-200 bg-navy py-12 text-white sm:py-16">
       <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
@@ -24,7 +30,7 @@ export function PageHero({ eyebrow, title, subtitle }: PageHeroProps) {
             <p className="mt-4 max-w-2xl text-slate-300">{subtitle}</p>
           </div>
           <div className="lg:col-span-5">
-            <Hero3D />
+            <Hero3D variant={variant} light />
           </div>
         </div>
       </div>

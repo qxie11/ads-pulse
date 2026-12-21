@@ -18,6 +18,7 @@ export default async function CasesPage({
         eyebrow={dict.cases.eyebrow}
         title={dict.cases.title}
         subtitle={dict.cases.subtitle}
+        variant="helix"
       />
 
       <section className="border-b border-slate-200 bg-surface py-20">

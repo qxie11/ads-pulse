@@ -19,6 +19,7 @@ export default async function ServicesPage({
         eyebrow={dict.nav.services}
         title={dict.pages.servicesTitle}
         subtitle={dict.pages.servicesSubtitle}
+        variant="prism"
       />
       <Services dict={dict} />
       <ContactSection dict={dict} />
