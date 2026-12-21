@@ -152,20 +152,26 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
         group.add(bar);
       });
     } else if (variant === "cube") {
-      // Contact: Ads Pulse signal rings
-      [0.5, 0.95, 1.4, 1.85].forEach((r, idx) => {
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(r, 0.025, 12, 72),
-          new THREE.MeshBasicMaterial({
-            color: idx % 2 === 0 ? accentColor : wireColor,
-            transparent: true,
-            opacity: 0.75 - idx * 0.12,
-          })
-        );
-        ring.rotation.x = Math.PI / 3 + idx * 0.15;
-        ring.rotation.y = idx * 0.25;
-        group.add(ring);
-      });
+      // Contact: Precision 3D wireframe crystal beacon
+      const crystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.15, 0),
+        new THREE.MeshBasicMaterial({ color: wireColor, wireframe: true, transparent: true, opacity: 0.45 })
+      );
+      crystal.scale.set(1, 1.35, 1);
+      group.add(crystal);
+
+      const core = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.45, 0),
+        new THREE.MeshBasicMaterial({ color: accentColor, wireframe: true, transparent: true, opacity: 0.85 })
+      );
+      group.add(core);
+
+      const orbit = new THREE.Mesh(
+        new THREE.TorusGeometry(1.55, 0.014, 12, 80),
+        new THREE.MeshBasicMaterial({ color: accentColor, transparent: true, opacity: 0.45 })
+      );
+      orbit.rotation.x = Math.PI / 2.2;
+      group.add(orbit);
     }
 
     let mouseX = 0;
