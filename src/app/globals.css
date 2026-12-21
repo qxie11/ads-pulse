@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0a1628;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0a1628;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(29, 78, 216, 0.15);
+    color: #0a1628;
+  }
+}
+
+@layer utilities {
+  .bg-grid-navy {
+    background-size: 48px 48px;
+    background-image: linear-gradient(
+        to right,
+        rgba(10, 22, 40, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(10, 22, 40, 0.04) 1px,
+        transparent 1px
+      );
+  }
+}

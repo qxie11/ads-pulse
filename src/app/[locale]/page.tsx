@@ -1,0 +1,27 @@
+import { notFound } from "next/navigation";
+import { Hero } from "@/components/Hero";
+import { Services } from "@/components/Services";
+import { Philosophy } from "@/components/Philosophy";
+import { Markets } from "@/components/Markets";
+import { ContactSection } from "@/components/ContactSection";
+import { getDictionary, isValidLocale } from "@/lib/i18n";
+
+export default async function LocaleHomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) notFound();
+  const dict = getDictionary(locale);
+
+  return (
+    <>
+      <Hero locale={locale} dict={dict} />
+      <Services dict={dict} />
+      <Philosophy dict={dict} />
+      <Markets dict={dict} />
+      <ContactSection dict={dict} />
+    </>
+  );
+}
