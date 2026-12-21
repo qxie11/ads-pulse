@@ -2,15 +2,62 @@
 
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  geos?: string;
+  brief?: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactSection({ dict }: { dict: Dictionary }) {
   const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [vertical, setVertical] = useState(dict.contact.verticals[0] ?? "");
+  const [geos, setGeos] = useState("");
+  const [brief, setBrief] = useState("");
+  const [errors, setErrors] = useState<FormErrors>({});
+
+  function validate(): FormErrors {
+    const next: FormErrors = {};
+    if (name.trim().length < 2) {
+      next.name = "Min. 2 characters";
+    }
+    if (!EMAIL_REGEX.test(email.trim())) {
+      next.email = "Invalid work email";
+    }
+    if (geos.trim().length < 2) {
+      next.geos = "Specify at least one target geo";
+    }
+    if (brief.trim().length < 15) {
+      next.brief = "Min. 15 characters";
+    }
+    return next;
+  }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
+  }
+
+  function handleReset() {
+    setSubmitted(false);
+    setName("");
+    setEmail("");
+    setGeos("");
+    setBrief("");
+    setErrors({});
   }
 
   return (
@@ -47,36 +94,65 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={handleReset}
                     className="mt-6 rounded-lg border border-slate-300 px-4 py-2 text-xs font-mono uppercase tracking-wider text-navy hover:bg-surface"
                   >
                     {dict.contact.sendAnother}
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-1.5 block text-xs font-mono uppercase tracking-wider text-slate-500">
-                        {dict.contact.nameLabel}
+                        {dict.contact.nameLabel} *
                       </label>
                       <input
-                        required
                         type="text"
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (errors.name) setErrors({ ...errors, name: undefined });
+                        }}
                         placeholder="Alexey Ivanov"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-accent focus:outline-none"
+                        className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none ${
+                          errors.name
+                            ? "border-red-500 focus:border-red-500"
+                            : "border-slate-300 focus:border-accent"
+                        }`}
                       />
+                      {errors.name && (
+                        <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+                          <AlertCircle className="h-3.5 w-3.5" />
+                          {errors.name}
+                        </p>
+                      )}
                     </div>
+
                     <div>
                       <label className="mb-1.5 block text-xs font-mono uppercase tracking-wider text-slate-500">
-                        {dict.contact.emailLabel}
+                        {dict.contact.emailLabel} *
                       </label>
                       <input
-                        required
                         type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (errors.email) setErrors({ ...errors, email: undefined });
+                        }}
                         placeholder="alex@company.com"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-accent focus:outline-none"
+                        className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none ${
+                          errors.email
+                            ? "border-red-500 focus:border-red-500"
+                            : "border-slate-300 focus:border-accent"
+                        }`}
                       />
+                      {errors.email && (
+                        <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+                          <AlertCircle className="h-3.5 w-3.5" />
+                          {errors.email}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -85,7 +161,11 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
                       <label className="mb-1.5 block text-xs font-mono uppercase tracking-wider text-slate-500">
                         {dict.contact.verticalLabel}
                       </label>
-                      <select className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy focus:border-accent focus:outline-none">
+                      <select
+                        value={vertical}
+                        onChange={(e) => setVertical(e.target.value)}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy focus:border-accent focus:outline-none"
+                      >
                         {dict.contact.verticals.map((v) => (
                           <option key={v} value={v}>
                             {v}
@@ -93,28 +173,58 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
                         ))}
                       </select>
                     </div>
+
                     <div>
                       <label className="mb-1.5 block text-xs font-mono uppercase tracking-wider text-slate-500">
-                        {dict.contact.geosLabel}
+                        {dict.contact.geosLabel} *
                       </label>
                       <input
                         type="text"
+                        value={geos}
+                        onChange={(e) => {
+                          setGeos(e.target.value);
+                          if (errors.geos) setErrors({ ...errors, geos: undefined });
+                        }}
                         placeholder="EU, LATAM, SEA..."
-                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-accent focus:outline-none"
+                        className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none ${
+                          errors.geos
+                            ? "border-red-500 focus:border-red-500"
+                            : "border-slate-300 focus:border-accent"
+                        }`}
                       />
+                      {errors.geos && (
+                        <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+                          <AlertCircle className="h-3.5 w-3.5" />
+                          {errors.geos}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   <div>
                     <label className="mb-1.5 block text-xs font-mono uppercase tracking-wider text-slate-500">
-                      {dict.contact.briefLabel}
+                      {dict.contact.briefLabel} *
                     </label>
                     <textarea
-                      required
                       rows={4}
+                      value={brief}
+                      onChange={(e) => {
+                        setBrief(e.target.value);
+                        if (errors.brief) setErrors({ ...errors, brief: undefined });
+                      }}
                       placeholder={dict.contact.briefPlaceholder}
-                      className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:border-accent focus:outline-none"
+                      className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none ${
+                        errors.brief
+                          ? "border-red-500 focus:border-red-500"
+                          : "border-slate-300 focus:border-accent"
+                      }`}
                     />
+                    {errors.brief && (
+                      <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        {errors.brief}
+                      </p>
+                    )}
                   </div>
 
                   <motion.button
