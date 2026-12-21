@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/PageHero";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
@@ -13,17 +14,11 @@ export default async function CasesPage({
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-navy py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-mono uppercase tracking-widest text-blue-300">
-            {dict.cases.eyebrow}
-          </p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            {dict.cases.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-slate-300">{dict.cases.subtitle}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={dict.cases.eyebrow}
+        title={dict.cases.title}
+        subtitle={dict.cases.subtitle}
+      />
 
       <section className="border-b border-slate-200 bg-surface py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-3">
