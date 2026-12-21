@@ -1,124 +1,14 @@
-export const LOCALES = [
-  "en",
-  "cs",
-  "de",
-  "pl",
-  "it",
-  "es",
-  "fr",
-  "uk",
-  "ru",
-] as const;
+import type { Locale, Dictionary } from "@/lib/i18n-types";
+import { DE_DICT, PL_DICT, IT_DICT } from "@/lib/locales/de-pl-it";
+import { ES_DICT, FR_DICT, UK_DICT } from "@/lib/locales/es-fr-uk";
 
-export type Locale = (typeof LOCALES)[number];
-
-export const LOCALE_LABELS: Record<Locale, { name: string; short: string }> = {
-  en: { name: "English", short: "EN" },
-  cs: { name: "Čeština", short: "CS" },
-  de: { name: "Deutsch", short: "DE" },
-  pl: { name: "Polski", short: "PL" },
-  it: { name: "Italiano", short: "IT" },
-  es: { name: "Español", short: "ES" },
-  fr: { name: "Français", short: "FR" },
-  uk: { name: "Українська", short: "UK" },
-  ru: { name: "Русский", short: "RU" },
-};
-
-export function isValidLocale(value: string): value is Locale {
-  return LOCALES.includes(value as Locale);
-}
-
-export interface Dictionary {
-  nav: {
-    services: string;
-    about: string;
-    markets: string;
-    cases: string;
-    contact: string;
-    cta: string;
-  };
-  hero: {
-    badge: string;
-    titleStart: string;
-    titleAccent: string;
-    subtitle: string;
-    primaryCta: string;
-    secondaryCta: string;
-    metrics: {
-      founded: string;
-      markets: string;
-      entities: string;
-      accountability: string;
-    };
-  };
-  services: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: Array<{ tag: string; title: string; description: string }>;
-  };
-  philosophy: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: Array<{ title: string; detail: string }>;
-  };
-  markets: {
-    eyebrow: string;
-    title: string;
-    activeRegionLabel: string;
-    entitiesTitle: string;
-    entitiesSubtitle: string;
-    regions: Array<{ id: string; name: string; markets: string; focus: string }>;
-    entities: Array<{ country: string; city: string; code: string }>;
-  };
-  cases: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    items: Array<{ vertical: string; title: string; metric: string; summary: string }>;
-  };
-  contact: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    receivedTitle: string;
-    receivedText: string;
-    sendAnother: string;
-    nameLabel: string;
-    emailLabel: string;
-    verticalLabel: string;
-    geosLabel: string;
-    briefLabel: string;
-    briefPlaceholder: string;
-    submit: string;
-    verticals: string[];
-  };
-  pages: {
-    servicesTitle: string;
-    servicesSubtitle: string;
-    aboutTitle: string;
-    aboutSubtitle: string;
-    marketsTitle: string;
-    marketsSubtitle: string;
-    contactTitle: string;
-    contactSubtitle: string;
-    privacyTitle: string;
-    privacyP1: string;
-    privacyP2: string;
-    termsTitle: string;
-    termsP1: string;
-    termsP2: string;
-  };
-  footer: {
-    tagline: string;
-    company: string;
-    legal: string;
-    privacy: string;
-    terms: string;
-    rights: string;
-  };
-}
+export {
+  LOCALES,
+  LOCALE_LABELS,
+  isValidLocale,
+  type Locale,
+  type Dictionary,
+} from "@/lib/i18n-types";
 
 const EN_DICT: Dictionary = {
   nav: {
@@ -772,128 +662,16 @@ const RU_DICT: Dictionary = {
   },
 };
 
-function withOverrides(
-  base: Dictionary,
-  partial: Partial<Pick<Dictionary, "nav" | "hero" | "footer">>
-): Dictionary {
-  return {
-    ...base,
-    ...partial,
-  };
-}
-
 const DICTIONARIES: Record<Locale, Dictionary> = {
   en: EN_DICT,
   cs: CS_DICT,
   ru: RU_DICT,
-  de: withOverrides(EN_DICT, {
-    nav: {
-      services: "Leistungen",
-      about: "Über uns",
-      markets: "Märkte",
-      cases: "Ansatz",
-      contact: "Kontakt",
-      cta: "Partner werden",
-    },
-    hero: {
-      ...EN_DICT.hero,
-      badge: "Europäisches Performance Marketing & Media Buying",
-      titleStart: "Datengetriebene Nutzerakquise",
-      titleAccent: "im globalen Maßstab.",
-      primaryCta: "Kampagne starten",
-      secondaryCta: "Leistungen ansehen",
-    },
-  }),
-  pl: withOverrides(EN_DICT, {
-    nav: {
-      services: "Usługi",
-      about: "O nas",
-      markets: "Rynki",
-      cases: "Podejście",
-      contact: "Kontakt",
-      cta: "Współpraca",
-    },
-    hero: {
-      ...EN_DICT.hero,
-      badge: "Europejski performance marketing i media buying",
-      titleStart: "Pozyskiwanie użytkowników oparte na danych",
-      titleAccent: "w skali globalnej.",
-      primaryCta: "Uruchom kampanię",
-      secondaryCta: "Zobacz usługi",
-    },
-  }),
-  it: withOverrides(EN_DICT, {
-    nav: {
-      services: "Servizi",
-      about: "Chi siamo",
-      markets: "Mercati",
-      cases: "Approccio",
-      contact: "Contatti",
-      cta: "Collabora con noi",
-    },
-    hero: {
-      ...EN_DICT.hero,
-      badge: "Performance Marketing & Media Buying Europeo",
-      titleStart: "Acquisizione utenti basata sui dati",
-      titleAccent: "su scala globale.",
-      primaryCta: "Avvia una campagna",
-      secondaryCta: "Scopri i servizi",
-    },
-  }),
-  es: withOverrides(EN_DICT, {
-    nav: {
-      services: "Servicios",
-      about: "Nosotros",
-      markets: "Mercados",
-      cases: "Enfoque",
-      contact: "Contacto",
-      cta: "Colaborar",
-    },
-    hero: {
-      ...EN_DICT.hero,
-      badge: "Performance Marketing y Media Buying Europeo",
-      titleStart: "Adquisición de usuarios basada en datos",
-      titleAccent: "a escala global.",
-      primaryCta: "Lanzar campaña",
-      secondaryCta: "Ver servicios",
-    },
-  }),
-  fr: withOverrides(EN_DICT, {
-    nav: {
-      services: "Services",
-      about: "À propos",
-      markets: "Marchés",
-      cases: "Approche",
-      contact: "Contact",
-      cta: "Collaborer",
-    },
-    hero: {
-      ...EN_DICT.hero,
-      badge: "Performance Marketing & Media Buying Européen",
-      titleStart: "Acquisition d'utilisateurs pilotée par la data",
-      titleAccent: "à l'échelle mondiale.",
-      primaryCta: "Lancer une campagne",
-      secondaryCta: "Découvrir nos services",
-    },
-  }),
-  uk: withOverrides(RU_DICT, {
-    nav: {
-      services: "Послуги",
-      about: "Про нас",
-      markets: "Ринки",
-      cases: "Підхід",
-      contact: "Контакти",
-      cta: "Співпраця",
-    },
-    hero: {
-      ...RU_DICT.hero,
-      badge: "Європейський performance-маркетинг та media buying",
-      titleStart: "Залучення користувачів на основі даних",
-      titleAccent: "у глобальному масштабі.",
-      primaryCta: "Запустити кампанію",
-      secondaryCta: "Переглянути послуги",
-    },
-  }),
+  de: DE_DICT,
+  pl: PL_DICT,
+  it: IT_DICT,
+  es: ES_DICT,
+  fr: FR_DICT,
+  uk: UK_DICT,
 };
 
 export function getDictionary(locale: Locale): Dictionary {

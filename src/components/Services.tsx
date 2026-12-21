@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   Crosshair,
   Palette,
@@ -9,6 +8,7 @@ import {
   Globe,
 } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
+import { TiltCard } from "@/components/TiltCard";
 
 const ICONS = [Crosshair, Palette, LineChart, TrendingUp, Globe];
 
@@ -30,11 +30,9 @@ export function Services({ dict }: { dict: Dictionary }) {
           {dict.services.items.map((service, idx) => {
             const Icon = ICONS[idx % ICONS.length];
             return (
-              <motion.div
+              <TiltCard
                 key={service.tag}
-                whileHover={{ y: -8, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 320, damping: 22 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-blue-400 hover:shadow-[0_20px_40px_-15px_rgba(29,78,216,0.2)]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors duration-300 hover:border-blue-400 hover:shadow-[0_24px_48px_-16px_rgba(29,78,216,0.25)]"
               >
                 <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-500/0 blur-2xl transition-all duration-500 group-hover:bg-blue-500/15" />
 
@@ -54,7 +52,7 @@ export function Services({ dict }: { dict: Dictionary }) {
                     {service.description}
                   </p>
                 </div>
-              </motion.div>
+              </TiltCard>
             );
           })}
         </div>
