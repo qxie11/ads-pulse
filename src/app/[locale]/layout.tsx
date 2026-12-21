@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PageTransition } from "@/components/PageTransition";
 import { LOCALES, getDictionary, isValidLocale } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -25,7 +26,9 @@ export default async function LocaleLayout({
   return (
     <div className="min-h-screen flex flex-col bg-background text-navy">
       <Navbar locale={locale} dict={dict} />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <PageTransition>{children}</PageTransition>
+      </main>
       <Footer locale={locale} dict={dict} />
     </div>
   );
