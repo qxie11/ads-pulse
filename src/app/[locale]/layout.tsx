@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
+import { PulseTicker } from "@/components/PulseTicker";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { LOCALES, getDictionary, isValidLocale } from "@/lib/i18n";
@@ -117,6 +118,7 @@ export default async function LocaleLayout({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar locale={locale} dict={dict} />
+      <PulseTicker />
       <main className="flex-1">
         <PageTransition>{children}</PageTransition>
       </main>
