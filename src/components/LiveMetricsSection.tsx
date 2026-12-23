@@ -75,7 +75,11 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
           transition={{ duration: 0.25 }}
           className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <motion.div
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 320, damping: 20 }}
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
+          >
             <div className="text-xs font-mono uppercase text-slate-400">
               CPA Reduction
             </div>
@@ -83,7 +87,11 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
               {current.cpa}
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <motion.div
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 320, damping: 20 }}
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
+          >
             <div className="text-xs font-mono uppercase text-slate-400">
               Avg. ROAS
             </div>
@@ -91,15 +99,23 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
               {current.roas}
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <motion.div
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 320, damping: 20 }}
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
+          >
             <div className="text-xs font-mono uppercase text-slate-400">
               Funnel CR
             </div>
             <div className="mt-3 font-display text-4xl font-bold text-white">
               {current.cr}
             </div>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col justify-between">
+          </motion.div>
+          <motion.div
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 320, damping: 20 }}
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col justify-between transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
+          >
             <div>
               <div className="text-xs font-mono uppercase text-slate-400">
                 Priority Geos
@@ -114,7 +130,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
             >
               View Cases <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
