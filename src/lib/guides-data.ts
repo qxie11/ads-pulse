@@ -9,6 +9,24 @@ export interface GuideArticle {
 
 export const ONBOARDING_GUIDES: GuideArticle[] = [
   {
+    slug: "pervyj-blok-employee-onboarding-guide",
+    block: "Блок 01",
+    title: "Первый блок — Employee Onboarding Guide: База, термины и метрики",
+    excerpt:
+      "Кто такой лид, как устроена CPA-сеть, роль вебмастера (медиабаера) и главные формулы: CPC, CTR и ROI.",
+    readTime: "10 min",
+    sections: [
+      {
+        heading: "1. Лид, CPA-сеть и вебмастер",
+        body: "Лид — это человек, оставивший контактные данные и проявивший интерес к продукту. CPA-сеть — посредник между рекламодателем и вебмастерами с оплатой за целевое действие. Вебмастер (медиабаер) — специалист, который закупает трафик под офферы.",
+      },
+      {
+        heading: "2. Ключевые формулы: CPC, CTR и ROI",
+        body: "CPC (Cost Per Click) — стоимость одного клика. CTR (Click-Through Rate) считается по формуле: Клики / Показы × 100%. ROI (Return on Investment) считается как: (Доход − Затраты) / Затраты × 100%.",
+      },
+    ],
+  },
+  {
     slug: "vtoroj-blok-employee-onboarding-guide",
     block: "Блок 02",
     title: "Второй блок — Employee Onboarding Guide: Трафик, тиры и анализ ЦА",
