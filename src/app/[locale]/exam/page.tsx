@@ -1,7 +1,16 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { CheckCircle2, AlertCircle, Send, Award } from "lucide-react";
+import { useState, useEffect, FormEvent } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  CheckCircle2,
+  AlertCircle,
+  Send,
+  Award,
+  ShieldAlert,
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
 import { EXAM_QUESTIONS } from "@/lib/exam-questions";
 
 interface Candidate {
@@ -25,8 +34,43 @@ export default function ExamPage() {
   const [regError, setRegError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<ExamResult | null>(null);
+  const [violations, setViolations] = useState(0);
+  const [disqualified, setDisqualified] = useState(false);
+
+  // Anti-cheat: block copy/paste/contextmenu & detect tab switch
+  useEffect(() => {
+    if (!candidate || result || disqualified) return;
+
+    const prevent = (e: Event) => e.preventDefault();
+    const onVisibility = () => {
+      if (document.hidden) {
+        setViolations((v) => {
+          const next = v + 1;
+          if (next >= 2) {
+            setDisqualified(true);
+          }
+          return next;
+        });
+      }
+    };
+
+    document.addEventListener("copy", prevent);
+    document.addEventListener("cut", prevent);
+    document.addEventListener("paste", prevent);
+    document.addEventListener("contextmenu", prevent);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      document.removeEventListener("copy", prevent);
+      document.removeEventListener("cut", prevent);
+      document.removeEventListener("paste", prevent);
+      document.removeEventListener("contextmenu", prevent);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [candidate, result, disqualified]);
 
   async function handleRegister(e: FormEvent) {
     e.preventDefault();
@@ -51,8 +95,7 @@ export default function ExamPage() {
     }
   }
 
-  async function handleSubmitExam(e: FormEvent) {
-    e.preventDefault();
+  async function handleSubmitExam() {
     if (!candidate) return;
     setLoading(true);
     try {
@@ -64,20 +107,25 @@ export default function ExamPage() {
       const data = await res.json();
       if (res.ok) {
         setResult(data);
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } finally {
       setLoading(false);
     }
   }
 
-  const answeredCount = Object.keys(answers).length;
+  const currentQ = EXAM_QUESTIONS[step];
+  const selectedOpt = currentQ ? answers[String(currentQ.id)] : undefined;
+  const progress = Math.round(((step + 1) / EXAM_QUESTIONS.length) * 100);
 
   return (
-    <section className="bg-surface py-16 sm:py-24 min-h-[75vh]">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <section className="min-h-[80vh] bg-surface py-14 sm:py-20 select-none">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         {!candidate ? (
-          <div className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mx-auto max-w-lg rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-xl"
+          >
             <p className="text-xs font-mono uppercase tracking-widest text-accent">
               Ads Pulse Academy
             </p>
@@ -85,8 +133,8 @@ export default function ExamPage() {
               Регистрация на экзамен
             </h1>
             <p className="mt-3 text-sm text-slate-600">
-              Доступ к тесту из 30 вопросов открывается только после регистрации.
-              Подтверждение будет отправлено на ваш email.
+              30 вопросов, пошаговый режим. Запрещено копирование и переключение вкладок.
+              Подтверждение придёт на ваш email.
             </p>
 
             <form onSubmit={handleRegister} className="mt-6 space-y-4">
@@ -128,15 +176,29 @@ export default function ExamPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-[0_4px_0_#040A14] transition-all hover:bg-navy-800 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-[0_5px_0_#040A14] transition-all hover:-translate-y-0.5 hover:bg-navy-800 active:translate-y-0.5 disabled:opacity-60"
               >
-                {loading ? "Регистрация..." : "Зарегистрироваться и начать тест"}
+                {loading ? "Регистрация..." : "Начать экзамен"}
                 <Send className="h-4 w-4 text-blue-300" />
               </button>
             </form>
+          </motion.div>
+        ) : disqualified ? (
+          <div className="rounded-3xl border border-red-200 bg-white p-8 sm:p-12 text-center shadow-xl">
+            <ShieldAlert className="mx-auto h-14 w-14 text-red-600" />
+            <h1 className="mt-4 font-display text-3xl font-bold text-navy">
+              Экзамен аннулирован
+            </h1>
+            <p className="mt-3 text-sm text-slate-600">
+              Зафиксировано повторное переключение вкладки. Попытка завершена досрочно.
+            </p>
           </div>
         ) : result ? (
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-xl"
+          >
             <Award
               className={`mx-auto h-14 w-14 ${
                 result.passed ? "text-accent" : "text-amber-500"
@@ -156,89 +218,124 @@ export default function ExamPage() {
                 ({result.percentage}%)
               </span>
             </div>
-            <p className="mt-4 text-xs font-mono text-slate-500">
-              Результат сохранён в системе и доступен администратору.
-            </p>
-          </div>
+          </motion.div>
         ) : (
           <div>
-            <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-accent">
+            {/* Top Status & Progress */}
+            <div className="mb-6 rounded-2xl border border-slate-200 bg-navy p-5 text-white shadow-lg">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <span className="flex items-center gap-1.5 text-blue-300">
                   <CheckCircle2 className="h-4 w-4" />
-                  {candidate.emailSent
-                    ? `Подтверждение отправлено на ${candidate.email}`
-                    : `Зарегистрирован: ${candidate.email}`}
-                </div>
-                <h1 className="mt-1 font-display text-2xl font-bold text-navy">
-                  Экзамен: Media Buying &amp; Performance (30 вопросов)
-                </h1>
+                  {candidate.name}
+                </span>
+                <span>
+                  Вопрос {step + 1} из {EXAM_QUESTIONS.length} ({progress}%)
+                </span>
               </div>
-              <div className="font-mono text-sm font-semibold text-navy bg-surface px-4 py-2 rounded-xl border border-slate-200">
-                Отвечено: {answeredCount} / {EXAM_QUESTIONS.length}
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full bg-blue-500"
+                  animate={{ width: `${progress}%` }}
+                  transition={{ duration: 0.3 }}
+                />
               </div>
+              {violations > 0 && (
+                <p className="mt-3 flex items-center gap-1.5 text-xs font-mono text-amber-300">
+                  <ShieldAlert className="h-4 w-4" />
+                  Предупреждение: не переключайте вкладку! Следующее нарушение аннулирует тест.
+                </p>
+              )}
             </div>
 
-            <form onSubmit={handleSubmitExam} className="space-y-6">
-              {EXAM_QUESTIONS.map((q) => (
-                <div
-                  key={q.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-                >
-                  <div className="font-display text-base font-semibold text-navy">
-                    <span className="mr-2 font-mono text-accent">
-                      {String(q.id).padStart(2, "0")}.
-                    </span>
-                    {q.question}
-                  </div>
-                  <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                    {q.options.map((opt, optIdx) => {
-                      const checked = answers[String(q.id)] === optIdx;
-                      const letter = ["A", "B", "C", "D"][optIdx];
-                      return (
-                        <label
-                          key={optIdx}
-                          className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition-all ${
+            {/* Step-by-step Animated Question Card */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentQ.id}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl"
+              >
+                <div className="font-mono text-xs uppercase tracking-widest text-accent">
+                  Question {String(currentQ.id).padStart(2, "0")}
+                </div>
+                <h2 className="mt-3 font-display text-xl sm:text-2xl font-bold text-navy">
+                  {currentQ.question}
+                </h2>
+
+                <div className="mt-6 space-y-3">
+                  {currentQ.options.map((opt, optIdx) => {
+                    const checked = selectedOpt === optIdx;
+                    const letter = ["A", "B", "C", "D"][optIdx];
+                    return (
+                      <motion.button
+                        key={optIdx}
+                        type="button"
+                        whileHover={{ x: 4 }}
+                        whileTap={{ scale: 0.99 }}
+                        onClick={() =>
+                          setAnswers((prev) => ({
+                            ...prev,
+                            [String(currentQ.id)]: optIdx,
+                          }))
+                        }
+                        className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left text-sm transition-all ${
+                          checked
+                            ? "border-accent bg-navy text-white shadow-[0_6px_20px_-6px_rgba(29,78,216,0.45)]"
+                            : "border-slate-200 bg-surface text-navy hover:border-blue-300 hover:bg-white"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold ${
                             checked
-                              ? "border-accent bg-accent-light text-navy font-medium"
-                              : "border-slate-200 bg-surface text-slate-700 hover:border-blue-300"
+                              ? "bg-blue-500 text-white"
+                              : "bg-white text-accent border border-slate-200"
                           }`}
                         >
-                          <input
-                            type="radio"
-                            name={`q-${q.id}`}
-                            checked={checked}
-                            onChange={() =>
-                              setAnswers((prev) => ({
-                                ...prev,
-                                [String(q.id)]: optIdx,
-                              }))
-                            }
-                            className="mt-0.5 accent-blue-700"
-                          />
-                          <span>
-                            <strong className="font-mono mr-1.5">{letter})</strong>
-                            {opt}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
+                          {letter}
+                        </span>
+                        <span className="pt-0.5">{opt}</span>
+                      </motion.button>
+                    );
+                  })}
                 </div>
-              ))}
 
-              <button
-                type="submit"
-                disabled={loading || answeredCount < EXAM_QUESTIONS.length}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-8 py-4 text-sm font-semibold text-white shadow-[0_5px_0_#040A14] transition-all hover:bg-navy-800 disabled:opacity-50"
-              >
-                {loading
-                  ? "Проверка..."
-                  : answeredCount < EXAM_QUESTIONS.length
-                  ? `Ответьте на все вопросы (${answeredCount}/${EXAM_QUESTIONS.length})`
-                  : "Завершить экзамен"}
-              </button>
-            </form>
+                <div className="mt-8 flex items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    disabled={step === 0}
+                    onClick={() => setStep((s) => Math.max(0, s - 1))}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-navy disabled:opacity-40 hover:bg-surface"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Назад
+                  </button>
+
+                  {step < EXAM_QUESTIONS.length - 1 ? (
+                    <button
+                      type="button"
+                      disabled={selectedOpt === undefined}
+                      onClick={() => setStep((s) => s + 1)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_0_#040A14] disabled:opacity-40 hover:bg-navy-800"
+                    >
+                      Далее
+                      <ArrowRight className="h-4 w-4 text-blue-300" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={loading || selectedOpt === undefined}
+                      onClick={handleSubmitExam}
+                      className="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_0_#1E3A8A] disabled:opacity-40 hover:bg-accent-hover"
+                    >
+                      {loading ? "Проверка..." : "Завершить экзамен"}
+                      <CheckCircle2 className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         )}
       </div>
