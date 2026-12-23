@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Building2, MapPin } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
+import { WorldMapSvg } from "@/components/WorldMapSvg";
 
 export function Markets({ dict }: { dict: Dictionary }) {
   const [activeRegion, setActiveRegion] = useState(dict.markets.regions[0].id);
@@ -92,6 +93,13 @@ export function Markets({ dict }: { dict: Dictionary }) {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="mt-8">
+          <WorldMapSvg
+            activeRegion={activeRegion}
+            onSelectRegion={setActiveRegion}
+          />
         </div>
       </div>
     </section>

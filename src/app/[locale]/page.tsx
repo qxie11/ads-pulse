@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
+import { TechStack } from "@/components/TechStack";
 import { Philosophy } from "@/components/Philosophy";
+import { ProcessSteps } from "@/components/ProcessSteps";
 import { Markets } from "@/components/Markets";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
@@ -19,7 +21,9 @@ export default async function LocaleHomePage({
     <>
       <Hero locale={locale} dict={dict} />
       <Services dict={dict} />
+      <TechStack />
       <Philosophy dict={dict} />
+      <ProcessSteps />
       <Markets dict={dict} />
       <ContactSection dict={dict} />
     </>
