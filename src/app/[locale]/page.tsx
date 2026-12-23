@@ -23,7 +23,7 @@ export default async function LocaleHomePage({
       <Hero locale={locale} dict={dict} />
       <Services dict={dict} />
       <TechStack dict={dict} />
-      <LiveMetricsSection locale={locale} />
+      <LiveMetricsSection locale={locale} dict={dict} />
       <Philosophy dict={dict} />
       <ProcessSteps dict={dict} />
       <Markets dict={dict} />

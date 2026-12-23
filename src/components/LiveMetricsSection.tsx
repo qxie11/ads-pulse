@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import type { Locale } from "@/lib/i18n";
+import type { Locale, Dictionary } from "@/lib/i18n";
 
 const VERTICALS = [
   {
@@ -33,7 +33,13 @@ const VERTICALS = [
   },
 ];
 
-export function LiveMetricsSection({ locale }: { locale: Locale }) {
+export function LiveMetricsSection({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   const [selected, setSelected] = useState(VERTICALS[0].id);
   const current = VERTICALS.find((v) => v.id === selected) ?? VERTICALS[0];
 
@@ -43,10 +49,10 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-blue-300">
-              Empirical Telemetry
+              {dict.liveMetrics.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Real-time vertical benchmarks
+              {dict.liveMetrics.title}
             </h2>
           </div>
 
@@ -81,7 +87,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
             className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
           >
             <div className="text-xs font-mono uppercase text-slate-400">
-              CPA Reduction
+              {dict.liveMetrics.cpaLabel}
             </div>
             <div className="mt-3 font-display text-4xl font-bold text-blue-400">
               {current.cpa}
@@ -93,7 +99,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
             className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
           >
             <div className="text-xs font-mono uppercase text-slate-400">
-              Avg. ROAS
+              {dict.liveMetrics.roasLabel}
             </div>
             <div className="mt-3 font-display text-4xl font-bold text-white">
               {current.roas}
@@ -105,7 +111,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
             className="rounded-2xl border border-white/10 bg-white/5 p-6 transition-colors hover:border-blue-400/60 hover:bg-white/10 hover:shadow-[0_18px_36px_-12px_rgba(37,99,235,0.35)]"
           >
             <div className="text-xs font-mono uppercase text-slate-400">
-              Funnel CR
+              {dict.liveMetrics.crLabel}
             </div>
             <div className="mt-3 font-display text-4xl font-bold text-white">
               {current.cr}
@@ -118,7 +124,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
           >
             <div>
               <div className="text-xs font-mono uppercase text-slate-400">
-                Priority Geos
+                {dict.liveMetrics.geosLabel}
               </div>
               <div className="mt-3 font-mono text-sm text-blue-200">
                 {current.geos}
@@ -128,7 +134,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
               href={`/${locale}/cases`}
               className="mt-4 inline-flex items-center gap-1 text-xs font-mono uppercase text-blue-300 hover:text-white"
             >
-              View Cases <ArrowUpRight className="h-3.5 w-3.5" />
+              {dict.liveMetrics.viewCases} <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </motion.div>
         </motion.div>

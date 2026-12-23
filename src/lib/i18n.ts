@@ -246,6 +246,15 @@ const EN_DICT: Dictionary = {
       { step: "04", title: "Multi-Geo Scaling", desc: "Aggressive budget expansion into profitable cohorts with real-time BI reporting." },
     ],
   },
+  liveMetrics: {
+    eyebrow: "Empirical Telemetry",
+    title: "Real-time vertical benchmarks",
+    cpaLabel: "CPA Reduction",
+    roasLabel: "Avg. ROAS",
+    crLabel: "Funnel CR",
+    geosLabel: "Priority Geos",
+    viewCases: "View Cases",
+  },
 };
 
 const CS_DICT: Dictionary = {
@@ -483,6 +492,15 @@ const CS_DICT: Dictionary = {
       { step: "04", title: "Multi-geo škálování", desc: "Agresivní navyšování rozpočtu do ziskových kohort s BI reportingem v reálném čase." },
     ],
   },
+  liveMetrics: {
+    eyebrow: "Empirická telemetrie",
+    title: "Benchmarky vertikál v reálném čase",
+    cpaLabel: "Snížení CPA",
+    roasLabel: "Prům. ROAS",
+    crLabel: "Konverze funnelu",
+    geosLabel: "Prioritní trhy",
+    viewCases: "Zobrazit případové studie",
+  },
 };
 
 const RU_DICT: Dictionary = {
@@ -719,6 +737,15 @@ const RU_DICT: Dictionary = {
       { step: "03", title: "Эмпирическое сплит-тестирование", desc: "Структурированная A/B-валидация по источникам трафика для поиска рабочих связок." },
       { step: "04", title: "Мульти-гео масштабирование", desc: "Агрессивный рост бюджета в профитные когорты с BI-отчётностью в реальном времени." },
     ],
+  },
+  liveMetrics: {
+    eyebrow: "Эмпирическая телеметрия",
+    title: "Бенчмарки вертикалей в реальном времени",
+    cpaLabel: "Снижение CPA",
+    roasLabel: "Средний ROAS",
+    crLabel: "CR воронки",
+    geosLabel: "Приоритетные гео",
+    viewCases: "Смотреть кейсы",
   },
 };
 

@@ -116,6 +116,15 @@ export const ES_DICT: Dictionary = {
       { step: "04", title: "Escalado multi-geo", desc: "Expansión de presupuesto en cohortes rentables con reporting BI en tiempo real." },
     ],
   },
+  liveMetrics: {
+    eyebrow: "Telemetría empírica",
+    title: "Benchmarks verticales en tiempo real",
+    cpaLabel: "Reducción de CPA",
+    roasLabel: "ROAS medio",
+    crLabel: "CR del embudo",
+    geosLabel: "Mercados prioritarios",
+    viewCases: "Ver casos",
+  },
 };
 
 export const FR_DICT: Dictionary = {
@@ -234,6 +243,15 @@ export const FR_DICT: Dictionary = {
       { step: "04", title: "Scaling multi-géo", desc: "Expansion budgétaire sur les cohortes rentables avec reporting BI en temps réel." },
     ],
   },
+  liveMetrics: {
+    eyebrow: "Télémétrie empirique",
+    title: "Benchmarks verticaux en temps réel",
+    cpaLabel: "Réduction du CPA",
+    roasLabel: "ROAS moyen",
+    crLabel: "CR du tunnel",
+    geosLabel: "Marchés prioritaires",
+    viewCases: "Voir les cas",
+  },
 };
 
 export const UK_DICT: Dictionary = {
@@ -351,5 +369,14 @@ export const UK_DICT: Dictionary = {
       { step: "03", title: "Емпіричне спліт-тестування", desc: "Структурована A/B-валідація по джерелах трафіку." },
       { step: "04", title: "Мульти-гео масштабування", desc: "Агресивне зростання бюджету у прибуткові когорти з BI-звітністю в реальному часі." },
     ],
+  },
+  liveMetrics: {
+    eyebrow: "Емпірична телеметрія",
+    title: "Бенчмарки вертикалей у реальному часі",
+    cpaLabel: "Зниження CPA",
+    roasLabel: "Середній ROAS",
+    crLabel: "CR воронки",
+    geosLabel: "Пріоритетні гео",
+    viewCases: "Дивитися кейси",
   },
 };

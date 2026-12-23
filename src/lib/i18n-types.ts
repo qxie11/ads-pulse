@@ -120,6 +120,15 @@ export interface Dictionary {
     title: string;
     items: Array<{ step: string; title: string; desc: string }>;
   };
+  liveMetrics: {
+    eyebrow: string;
+    title: string;
+    cpaLabel: string;
+    roasLabel: string;
+    crLabel: string;
+    geosLabel: string;
+    viewCases: string;
+  };
   footer: {
     tagline: string;
     company: string;

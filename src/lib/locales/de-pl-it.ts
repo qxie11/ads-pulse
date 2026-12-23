@@ -116,6 +116,15 @@ export const DE_DICT: Dictionary = {
       { step: "04", title: "Multi-Geo-Skalierung", desc: "Konsequente Budget-Expansion in profitable Kohorten mit Echtzeit-BI." },
     ],
   },
+  liveMetrics: {
+    eyebrow: "Empirische Telemetrie",
+    title: "Echtzeit-Benchmarks nach Vertikalen",
+    cpaLabel: "CPA-Senkung",
+    roasLabel: "Ø ROAS",
+    crLabel: "Funnel-CR",
+    geosLabel: "Prioritätsmärkte",
+    viewCases: "Cases ansehen",
+  },
 };
 
 export const PL_DICT: Dictionary = {
@@ -234,6 +243,15 @@ export const PL_DICT: Dictionary = {
       { step: "04", title: "Skalowanie multi-geo", desc: "Agresywne zwiększanie budżetu w rentownych kohortach z raportowaniem BI." },
     ],
   },
+  liveMetrics: {
+    eyebrow: "Telemetria empiryczna",
+    title: "Benchmarki wertykali w czasie rzeczywistym",
+    cpaLabel: "Redukcja CPA",
+    roasLabel: "Śr. ROAS",
+    crLabel: "CR lejka",
+    geosLabel: "Priorytetowe rynki",
+    viewCases: "Zobacz case studies",
+  },
 };
 
 export const IT_DICT: Dictionary = {
@@ -351,5 +369,14 @@ export const IT_DICT: Dictionary = {
       { step: "03", title: "Split-Testing empirico", desc: "Validazione A/B strutturata sulle fonti di traffico per isolare i formati vincenti." },
       { step: "04", title: "Scaling multi-geo", desc: "Espansione del budget sulle coorti profittevoli con reportistica BI in tempo reale." },
     ],
+  },
+  liveMetrics: {
+    eyebrow: "Telemetria empirica",
+    title: "Benchmark verticali in tempo reale",
+    cpaLabel: "Riduzione CPA",
+    roasLabel: "ROAS medio",
+    crLabel: "CR funnel",
+    geosLabel: "Mercati prioritari",
+    viewCases: "Vedi casi studio",
   },
 };
