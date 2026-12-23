@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
+import { FancySelect } from "@/components/FancySelect";
 
 interface FormErrors {
   name?: string;
@@ -161,17 +162,11 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
                       <label className="mb-1.5 block text-xs font-mono uppercase tracking-wider text-slate-500">
                         {dict.contact.verticalLabel}
                       </label>
-                      <select
+                      <FancySelect
                         value={vertical}
-                        onChange={(e) => setVertical(e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy focus:border-accent focus:outline-none"
-                      >
-                        {dict.contact.verticals.map((v) => (
-                          <option key={v} value={v}>
-                            {v}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={setVertical}
+                        options={dict.contact.verticals}
+                      />
                     </div>
 
                     <div>
