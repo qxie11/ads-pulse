@@ -80,7 +80,7 @@ export default async function GuideArticlePage({
               <h2 className="font-display text-xl font-bold text-navy">
                 {sec.heading}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
+              <p className="mt-3 text-base leading-relaxed text-slate-700 whitespace-pre-line">
                 {sec.body}
               </p>
             </section>
