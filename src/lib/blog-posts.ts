@@ -276,6 +276,94 @@ const EN_POSTS: BlogPost[] = [
   },
 ];
 
+export interface BlogUi {
+  nav: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  read: string;
+  back: string;
+}
+
+const BLOG_UI: Record<Locale, BlogUi> = {
+  en: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Performance Marketing & Media Buying Blog",
+    subtitle: "Empirical playbooks on creative testing, short conversion windows, tier unit economics, and multi-geo scaling.",
+    read: "Read",
+    back: "Back to Blog",
+  },
+  cs: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Blog o performance marketingu a media buyingu",
+    subtitle: "Empirické návody pro testování kreativ, krátká konverzní okna, jednotkovou ekonomiku a škálování.",
+    read: "Číst",
+    back: "Zpět na blog",
+  },
+  de: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Performance Marketing & Media Buying Blog",
+    subtitle: "Empirische Playbooks zu Creative-Testing, kurzen Conversion-Fenstern, Unit Economics und Skalierung.",
+    read: "Lesen",
+    back: "Zurück zum Blog",
+  },
+  pl: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Blog o performance marketingu i media buyingu",
+    subtitle: "Empiryczne poradniki o testowaniu kreacji, krótkich oknach konwersji i skalowaniu multi-geo.",
+    read: "Czytaj",
+    back: "Powrót do bloga",
+  },
+  it: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Blog di Performance Marketing & Media Buying",
+    subtitle: "Guide empiriche su creative testing, finestre di conversione brevi, unit economics e scaling.",
+    read: "Leggi",
+    back: "Torna al blog",
+  },
+  es: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Blog de Performance Marketing y Media Buying",
+    subtitle: "Guías empíricas sobre testing creativo, ventanas cortas de conversión y escalado multi-geo.",
+    read: "Leer",
+    back: "Volver al blog",
+  },
+  fr: {
+    nav: "Blog",
+    eyebrow: "Ads Pulse Insights",
+    title: "Blog Performance Marketing & Media Buying",
+    subtitle: "Guides empiriques sur le testing créatif, les fenêtres de conversion courtes et le scaling multi-géo.",
+    read: "Lire",
+    back: "Retour au blog",
+  },
+  uk: {
+    nav: "Блог",
+    eyebrow: "Ads Pulse Аналітика",
+    title: "Блог про performance-маркетинг та media buying",
+    subtitle: "Емпіричні гайди з тестування креативів, коротких вікон угоди, юніт-економіки та масштабування.",
+    read: "Читати",
+    back: "Назад до блогу",
+  },
+  ru: {
+    nav: "Блог",
+    eyebrow: "Ads Pulse Аналитика",
+    title: "Блог о performance-маркетинге и media buying",
+    subtitle: "Эмпирические гайды по тестированию креативов, коротким окнам сделки, юнит-экономике и масштабированию.",
+    read: "Читать",
+    back: "Назад в блог",
+  },
+};
+
+export function getBlogUi(locale: Locale): BlogUi {
+  return BLOG_UI[locale] ?? BLOG_UI.en;
+}
+
 export function getBlogPosts(locale: Locale): BlogPost[] {
   if (locale === "ru" || locale === "uk") return RU_POSTS;
   return EN_POSTS;

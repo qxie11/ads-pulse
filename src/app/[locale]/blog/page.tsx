@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { TiltCard } from "@/components/TiltCard";
-import { getBlogPosts } from "@/lib/blog-posts";
+import { getBlogPosts, getBlogUi } from "@/lib/blog-posts";
 import { isValidLocale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -14,10 +14,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
+  const ui = getBlogUi(locale);
   return {
-    title: "Blog — Ads Pulse",
-    description:
-      "Performance marketing, media buying, creative strategy, CRO, and unit economics insights from Ads Pulse.",
+    title: `${ui.nav} — Ads Pulse`,
+    description: ui.subtitle.slice(0, 125),
     alternates: { canonical: `https://ads-pulse-green.vercel.app/${locale}/blog` },
   };
 }
@@ -30,13 +30,14 @@ export default async function BlogPage({
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   const posts = getBlogPosts(locale);
+  const ui = getBlogUi(locale);
 
   return (
     <>
       <PageHero
-        eyebrow="Ads Pulse Insights"
-        title="Performance Marketing & Media Buying Blog"
-        subtitle="Empirical playbooks on creative testing, short conversion windows, tier unit economics, and multi-geo scaling."
+        eyebrow={ui.eyebrow}
+        title={ui.title}
+        subtitle={ui.subtitle}
         variant="helix"
       />
 
@@ -71,7 +72,7 @@ export default async function BlogPage({
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
                     <span>{post.date}</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-navy group-hover:text-accent">
-                      Read <ArrowUpRight className="h-3.5 w-3.5" />
+                      {ui.read} <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </TiltCard>
