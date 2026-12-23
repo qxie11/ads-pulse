@@ -163,106 +163,130 @@ const EN_POSTS: BlogPost[] = [
   {
     slug: "creative-is-90-percent-of-media-buying",
     category: "Creative Strategy",
-    readTime: "10 min",
+    readTime: "14 min",
     date: "2026-12-18",
     title: "Why Creative Drives 90% of Performance Marketing Outcomes",
     excerpt:
-      "A deep breakdown of the 4 core elements of a winning ad (Hook, Angle, Proof, CTA) and why micro-targeting cannot save weak creative.",
+      "A deep breakdown of the 4 core elements of a winning ad (Hook, Angle, Proof, CTA), scroll psychology, and why micro-targeting cannot save weak creative.",
     sections: [
       {
         heading: "1. Algorithms Find Buyers Through Creative Signals",
-        body: "Modern ad platforms (Meta, TikTok, Google) optimize delivery based on early retention and engagement. If your hook fails to stop the scroll within the first 2–3 seconds, no device or placement tweak will make the campaign profitable.",
+        body: "Modern ad platforms (Meta, TikTok, Google) have moved far beyond manual micro-targeting across dozens of narrow interests. Today, early retention and behavioral engagement are the primary signals for delivery optimization. If your hook fails to stop the scroll within the first 2–3 seconds, no device or placement tweak will make the campaign profitable. The algorithm reads thumb-stop rate, 3-second video views, pre-lander click-throughs, and reading depth—and uses those signals to find similar buyers at scale.",
       },
       {
         heading: "2. The 4-Element Framework: Hook, Angle, Proof, CTA",
-        body: "High-converting ads follow a strict structure: (1) Hook — pattern-interrupting visual or opening line; (2) Angle — relatable pain point or use case; (3) Proof — social validation, reviews, or numbers; (4) CTA — clear next step.",
+        body: "High-converting ads follow a strict, repeatable structure: (1) Hook — a pattern-interrupting visual or opening line that breaks feed monotony; (2) Angle — a relatable pain point, desire, or everyday use case; (3) Proof — social validation, real customer reviews, before/after demonstrations, or hard numbers; (4) CTA — a clear, low-friction next step such as 'Drop a + in DM for sizing'.",
       },
       {
         heading: "3. Empirical Testing Without Burning Budget",
-        body: "Never change multiple variables at once. Test 3–5 hooks against the exact same body and pre-lander so you know with certainty what lowered your CPA.",
+        body: "Never change multiple variables at once. In a single ad set, test 3–5 distinct hooks against the exact same video body, offer, and pre-lander. This isolates the variable and proves empirically what lowered your CPA and lifted CTR. Allocate an initial 200–300 € test budget evenly so the algorithm gathers statistically meaningful click and conversion data.",
+      },
+      {
+        heading: "4. Visual Contrast & Native UGC Psychology",
+        body: "Over-polished studio ads trigger banner blindness almost immediately. Native UGC-style creatives—shot on a smartphone, first-person perspective, natural lighting, and native captions—are perceived as peer recommendations rather than ads. Maintain a fast editing pace with visual cuts every 1.5–2 seconds to hold attention until the call to action.",
+      },
+      {
+        heading: "5. Creative Fatigue & Production Pipelines",
+        body: "Even a winning creative fatigues within 10–14 days under aggressive spend. Frequency climbs, CTR drops, and CPA creeps upward. Your creative lab must produce fresh angles and hook variations continuously—before ROI slides toward the 5–10% stop-scaling threshold.",
       },
     ],
   },
   {
     slug: "short-conversion-windows-in-igaming-and-nutra",
     category: "Media Buying",
-    readTime: "8 min",
+    readTime: "12 min",
     date: "2026-12-15",
     title: "Short Conversion Windows (3–10 Minutes): Capturing High-Intent Users",
     excerpt:
-      "Why media buyers use 3–5 minute windows for supplements and 9–10 minutes for high-ticket offers.",
+      "Why media buyers use 3–5 minute windows for supplements and 9–10 minutes for high-ticket offers to eliminate wasted impressions.",
     sections: [
       {
-        heading: "1. Avoiding Repeat Impressions",
-        body: "In impulse verticals, users decide immediately after clicking. Short conversion windows prevent wasted repeat impressions and concentrate spend on hot users.",
+        heading: "1. Avoiding Repeat Impressions & Cooling Leads",
+        body: "In impulse-driven verticals (nutra, supplements, performance e-commerce), users decide immediately after clicking. When conversion windows are stretched over 1–2 days, ad platforms keep serving impressions to users who have already lost interest. Short conversion windows prevent wasted repeat impressions and concentrate spend on hot, ready-to-buy users.",
       },
       {
-        heading: "2. Vertical-Specific Timings",
-        body: "Supplements typically perform best with 3–5 minute windows, while high-ticket offers require 9–10 minutes so prospects can review details.",
+        heading: "2. Vertical-Specific Timings: Supplements vs High-Ticket",
+        body: "Supplements and low-friction impulse offers typically perform best with 3–5 minute windows. High-ticket products require 9–10 minutes so prospects have enough time to read social proof, compare specs, and complete checkout.",
+      },
+      {
+        heading: "3. Pre-Lander Speed & Frictionless Forms",
+        body: "For a 3–5 minute window to convert, your pre-lander must load in under 1.5 seconds on mobile networks, present the core value proposition above the fold, and keep the lead form short and frictionless.",
       },
     ],
   },
   {
     slug: "tier-1-vs-tier-3-unit-economics",
     category: "Market Expansion",
-    readTime: "11 min",
+    readTime: "13 min",
     date: "2026-12-10",
     title: "Geo Selection: Tier-1 vs Tier-3 Through Unit Economics",
     excerpt:
-      "Why you should never pick a country by cheap clicks alone—calculating margin, localization, and logistics.",
+      "Why you should never pick a country by cheap clicks alone—calculating net margin, native localization, and fulfillment logistics.",
     sections: [
       {
         heading: "1. Understanding Country Tiers",
-        body: "Tier-1 markets (US, DE, UK, CA) deliver high LTV with higher CPMs. Tier-3 markets (IN, NG, PK, UG) offer cheap traffic with lower purchasing power.",
+        body: "Country tiers group markets by GDP per capita and purchasing power. Tier-1 markets (US, Germany, UK, Canada) deliver high LTV and strong average order values alongside higher CPMs. Tier-3 markets (India, Nigeria, Pakistan, Uganda) offer cheap traffic but lower purchasing power and approval rates.",
       },
       {
         heading: "2. The Golden Rule of Geo Selection",
-        body: "Always calculate net margin, verify native brand localization, and confirm fulfillment logistics before launching.",
+        body: "Before launching any new country, calculate full net margin (payout minus traffic cost and working capital), verify native brand localization, confirm local payment methods, and validate fulfillment logistics.",
+      },
+      {
+        heading: "3. Team Workflow: Offer Manager, Tech Support & Mentor",
+        body: "In a structured media buying team, geo selection is never a solo guess: the offer manager issues the offer and confirms country caps, tech support provides clean proxies and infrastructure, and the mentor gives final launch approval.",
       },
     ],
   },
   {
     slug: "audience-research-via-local-marketplaces",
     category: "Analytics & CRO",
-    readTime: "9 min",
+    readTime: "11 min",
     date: "2026-12-04",
     title: "Audience Research Without Guesswork: Local Marketplace Mining",
     excerpt:
-      "How to extract real buyer objections and hooks from local marketplace reviews under a country IP.",
+      "How to extract real buyer objections, exact phrasing, and hooks from local marketplace reviews under a target country IP.",
     sections: [
       {
         heading: "1. Why Intuition Fails Across Borders",
-        body: "Local marketplace reviews under the target country IP reveal the exact language, fears, and desires of real buyers.",
+        body: "What persuades buyers in one country often falls flat in another. Local marketplace reviews (Amazon, Allegro, Heureka, Mercado Libre) browsed under the target country IP reveal the exact language, fears, and desires of real buyers.",
       },
       {
-        heading: "2. Age Range & Device Rules",
-        body: "Keep age ranges at least 10 years wide and start initial tests on all devices and automatic placements.",
+        heading: "2. Mining 4-Star & 2-Star Reviews for Hooks",
+        body: "Extract verbatim phrases from both positive reviews and competitor complaints. Those exact words become your highest-converting pre-lander headlines and opening 3-second video hooks.",
+      },
+      {
+        heading: "3. Age Range & Device Rules",
+        body: "Never suffocate the algorithm with overly narrow age brackets: keep age ranges at least 10 years wide, and start initial tests on all devices and automatic placements.",
       },
     ],
   },
   {
     slug: "scaling-rules-roi-30-to-50-percent",
     category: "Scaling",
-    readTime: "9 min",
+    readTime: "12 min",
     date: "2026-11-28",
     title: "When to Scale and When to Stop: The 30–50% vs 5–10% ROI Rule",
     excerpt:
-      "A disciplined budget framework from 200–300 € initial tests to profitable multi-geo scaling.",
+      "A disciplined budget framework from 200–300 € initial tests to profitable multi-geo scaling and Look-alike stabilization.",
     sections: [
       {
         heading: "1. Test Budget & Single-Variable Discipline",
-        body: "Start with 200–300 € and change only one parameter at a time to isolate what drives performance.",
+        body: "Start with a 200–300 € test budget and change only one parameter at a time so you can isolate what actually drives performance—whether it is a new hook, pre-lander, or bid strategy.",
       },
       {
         heading: "2. Scale & Stop Thresholds",
-        body: "Scale when ROI is ≥ 30–50%. Stop scaling immediately if ROI drops to 5–10%.",
+        body: "Begin scaling only when ROI holds steady at ≥ 30–50% across a meaningful sample of conversions. Stop scaling immediately if ROI drops to 5–10% as spend increases, and rotate in fresh creatives.",
+      },
+      {
+        heading: "3. Stabilizing Scale with Look-Alike Audiences",
+        body: "Once your account accumulates enough quality interactions and conversions, Look-alike audiences (modeled on users who already engaged with your account) help maintain stable CPA at higher daily budgets.",
       },
     ],
   },
   {
     slug: "intent-vs-awareness-traffic-architecture",
     category: "Traffic Sources",
-    readTime: "8 min",
+    readTime: "11 min",
     date: "2026-11-21",
     title: "Intent vs Awareness: Combining Google Search and Paid Social",
     excerpt:
@@ -270,11 +294,15 @@ const EN_POSTS: BlogPost[] = [
     sections: [
       {
         heading: "1. Intent Traffic (Google, Yandex)",
-        body: "Users actively searching for a solution—requiring tight keyword alignment and fast landing pages.",
+        body: "Users are actively searching for a solution right now—requiring tight keyword alignment, fast landing pages, and a clear, immediate value proposition.",
       },
       {
         heading: "2. Awareness Traffic (Instagram, TikTok)",
-        body: "Cold users discovering a product for the first time—requiring strong creative hooks and Look-alike scaling.",
+        body: "Cold users discovering a product for the first time—requiring strong creative hooks, emotional storytelling, and Look-alike scaling.",
+      },
+      {
+        heading: "3. Cross-Channel Synergy",
+        body: "When Intent and Awareness run together, paid social lifts branded search volume while search and retargeting capture high-intent users who did not convert on the first touch.",
       },
     ],
   },
