@@ -1,4 +1,4 @@
-import fs from "fs";
+import { prisma } from "@/lib/prisma";
 
 export interface ExamSubmission {
   id: string;
@@ -13,45 +13,35 @@ export interface ExamSubmission {
   submittedAt?: string;
 }
 
-const STORE_PATH = "/tmp/ads-pulse-exam.json";
-
 const globalStore = globalThis as unknown as {
   __adsPulseExamStore?: ExamSubmission[];
 };
 
-function loadStore(): ExamSubmission[] {
-  if (globalStore.__adsPulseExamStore) {
-    return globalStore.__adsPulseExamStore;
+function getMemoryStore(): ExamSubmission[] {
+  if (!globalStore.__adsPulseExamStore) {
+    globalStore.__adsPulseExamStore = [];
   }
-  try {
-    if (fs.existsSync(STORE_PATH)) {
-      const raw = fs.readFileSync(STORE_PATH, "utf-8");
-      const parsed = JSON.parse(raw) as ExamSubmission[];
-      globalStore.__adsPulseExamStore = parsed;
-      return parsed;
-    }
-  } catch {
-    // ignore read errors
-  }
-  globalStore.__adsPulseExamStore = [];
   return globalStore.__adsPulseExamStore;
 }
 
-function saveStore(items: ExamSubmission[]) {
-  globalStore.__adsPulseExamStore = items;
-  try {
-    fs.writeFileSync(STORE_PATH, JSON.stringify(items, null, 2), "utf-8");
-  } catch {
-    // ignore write errors on read-only fs
-  }
-}
-
-export function registerCandidate(
+export async function registerCandidate(
   name: string,
   email: string,
   emailSent: boolean
-): ExamSubmission {
-  const items = loadStore();
+): Promise<ExamSubmission> {
+  if (process.env.DATABASE_URL) {
+    const created = await prisma.examSubmission.create({
+      data: { name, email, emailSent },
+    });
+    return {
+      id: created.id,
+      name: created.name,
+      email: created.email,
+      emailSent: created.emailSent,
+      registeredAt: created.registeredAt.toISOString(),
+    };
+  }
+
   const entry: ExamSubmission = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     name,
@@ -59,28 +49,71 @@ export function registerCandidate(
     registeredAt: new Date().toISOString(),
     emailSent,
   };
-  items.unshift(entry);
-  saveStore(items);
+  getMemoryStore().unshift(entry);
   return entry;
 }
 
-export function saveExamResult(
+export async function saveExamResult(
   candidateId: string,
   score: number,
   total: number
-): ExamSubmission | null {
-  const items = loadStore();
-  const target = items.find((i) => i.id === candidateId);
+): Promise<ExamSubmission | null> {
+  const percentage = Math.round((score / total) * 100);
+  const passed = percentage >= 80;
+
+  if (process.env.DATABASE_URL) {
+    const updated = await prisma.examSubmission.update({
+      where: { id: candidateId },
+      data: {
+        score,
+        total,
+        percentage,
+        passed,
+        submittedAt: new Date(),
+      },
+    });
+    return {
+      id: updated.id,
+      name: updated.name,
+      email: updated.email,
+      emailSent: updated.emailSent,
+      registeredAt: updated.registeredAt.toISOString(),
+      score: updated.score ?? undefined,
+      total: updated.total ?? undefined,
+      percentage: updated.percentage ?? undefined,
+      passed: updated.passed ?? undefined,
+      submittedAt: updated.submittedAt?.toISOString(),
+    };
+  }
+
+  const target = getMemoryStore().find((i) => i.id === candidateId);
   if (!target) return null;
   target.score = score;
   target.total = total;
-  target.percentage = Math.round((score / total) * 100);
-  target.passed = target.percentage >= 80;
+  target.percentage = percentage;
+  target.passed = passed;
   target.submittedAt = new Date().toISOString();
-  saveStore(items);
   return target;
 }
 
-export function getAllSubmissions(): ExamSubmission[] {
-  return loadStore();
+export async function getAllSubmissions(): Promise<ExamSubmission[]> {
+  if (process.env.DATABASE_URL) {
+    const rows = await prisma.examSubmission.findMany({
+      orderBy: { registeredAt: "desc" },
+    });
+    return rows.map((r) => ({
+      id: r.id,
+      name: r.name,
+      email: r.email,
+      emailSent: r.emailSent,
+      registeredAt: r.registeredAt.toISOString(),
+      score: r.score ?? undefined,
+      total: r.total ?? undefined,
+      percentage: r.percentage ?? undefined,
+      passed: r.passed ?? undefined,
+      submittedAt: r.submittedAt?.toISOString(),
+    }));
+  }
+
+  return getMemoryStore();
 }

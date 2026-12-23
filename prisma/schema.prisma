@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ExamSubmission {
+  id           String    @id @default(cuid())
+  name         String
+  email        String
+  emailSent    Boolean   @default(false)
+  score        Int?
+  total        Int?
+  percentage   Int?
+  passed       Boolean?
+  registeredAt DateTime  @default(now())
+  submittedAt  DateTime?
+}

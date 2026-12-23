@@ -9,5 +9,5 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  return NextResponse.json({ submissions: getAllSubmissions() });
+  return NextResponse.json({ submissions: await getAllSubmissions() });
 }

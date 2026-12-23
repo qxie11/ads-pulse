@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const saved = saveExamResult(candidateId, score, EXAM_QUESTIONS.length);
+    const saved = await saveExamResult(candidateId, score, EXAM_QUESTIONS.length);
     if (!saved) {
       return NextResponse.json({ error: "Candidate not found" }, { status: 404 });
     }

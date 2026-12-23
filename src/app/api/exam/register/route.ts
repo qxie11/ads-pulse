@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const candidate = registerCandidate(name, email, emailSent);
+    const candidate = await registerCandidate(name, email, emailSent);
     return NextResponse.json({
       candidateId: candidate.id,
       name: candidate.name,
