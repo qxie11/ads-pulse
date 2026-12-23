@@ -31,6 +31,29 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: [
+      "performance marketing",
+      "media buying",
+      "user acquisition",
+      "iGaming marketing",
+      "CRO",
+      "Ads Pulse",
+      "European media buying",
+    ],
+    authors: [{ name: "Ads Pulse" }],
+    creator: "Ads Pulse",
+    publisher: "Ads Pulse",
+    category: "Marketing & Advertising",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     metadataBase: new URL(BASE_URL),
     alternates: {
       canonical: `${BASE_URL}/${locale}`,
@@ -43,11 +66,20 @@ export async function generateMetadata({
       siteName: "Ads Pulse",
       locale,
       type: "website",
+      images: [
+        {
+          url: `${BASE_URL}/${locale}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [`${BASE_URL}/${locale}/opengraph-image`],
     },
   };
 }
