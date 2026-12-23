@@ -36,16 +36,46 @@ export async function POST(request: NextRequest) {
           to: email,
           subject: "Ads Pulse — Ваша ссылка на экзамен",
           html: `
-            <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; color: #0A1628;">
-              <h2 style="margin-bottom: 12px;">Регистрация подтверждена</h2>
-              <p>Здравствуйте, <strong>${name}</strong>!</p>
-              <p>Перейдите по вашей персональной ссылке, чтобы начать экзамен (30 вопросов):</p>
-              <p style="margin: 24px 0;">
-                <a href="${examUrl}" style="display: inline-block; background: #0A1628; color: #ffffff; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 600;">
-                  Начать экзамен
-                </a>
-              </p>
-              <p style="font-size: 12px; color: #64748b;">Или скопируйте ссылку: ${examUrl}</p>
+            <div style="background:#F8FAFC;padding:40px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0A1628;">
+              <div style="max-width:580px;margin:0 auto;background:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #E2E8F0;box-shadow:0 16px 40px -12px rgba(10,22,40,0.12);">
+                <div style="background:linear-gradient(135deg,#0A1628 0%,#1E3A8A 100%);padding:32px 36px;color:#FFFFFF;">
+                  <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#93C5FD;font-weight:700;">
+                    ADS PULSE ACADEMY
+                  </div>
+                  <h1 style="margin:10px 0 0;font-size:24px;font-weight:800;letter-spacing:-0.02em;">
+                    Доступ к экзамену открыт
+                  </h1>
+                </div>
+
+                <div style="padding:32px 36px;">
+                  <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">
+                    Здравствуйте, <strong style="color:#0A1628;">${name}</strong>!
+                  </p>
+                  <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#334155;">
+                    Ваша регистрация подтверждена. Ниже — ваша персональная ссылка для прохождения аттестационного теста.
+                  </p>
+
+                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:18px 20px;margin-bottom:28px;">
+                    <div style="font-size:12px;color:#64748B;margin-bottom:6px;">Параметры экзамена:</div>
+                    <div style="font-size:14px;color:#0A1628;font-weight:600;">30 вопросов • Пошаговый режим • Анти-чит защита</div>
+                  </div>
+
+                  <div style="text-align:center;margin:28px 0;">
+                    <a href="${examUrl}" style="display:inline-block;background:#0A1628;color:#FFFFFF;padding:14px 32px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;box-shadow:0 5px 0 #040A14;">
+                      Начать экзамен →
+                    </a>
+                  </div>
+
+                  <p style="margin:24px 0 0;font-size:12px;color:#64748B;word-break:break-all;">
+                    Если кнопка не работает, скопируйте ссылку:<br/>
+                    <a href="${examUrl}" style="color:#1D4ED8;">${examUrl}</a>
+                  </p>
+                </div>
+
+                <div style="background:#F1F5F9;padding:18px 36px;font-size:12px;color:#64748B;text-align:center;">
+                  Ads Pulse • Berlin • Warsaw • Prague • Milan
+                </div>
+              </div>
             </div>
           `,
         });

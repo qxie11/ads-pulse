@@ -22,6 +22,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
     { label: dict.nav.about, href: `/${locale}/about` },
     { label: dict.nav.markets, href: `/${locale}/markets` },
     { label: dict.nav.cases, href: `/${locale}/cases` },
+    { label: "Blog", href: `/${locale}/blog` },
     { label: dict.nav.contact, href: `/${locale}/contact` },
   ];
 
