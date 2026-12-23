@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { TechStack } from "@/components/TechStack";
+import { LiveMetricsSection } from "@/components/LiveMetricsSection";
 import { Philosophy } from "@/components/Philosophy";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Markets } from "@/components/Markets";
@@ -22,6 +23,7 @@ export default async function LocaleHomePage({
       <Hero locale={locale} dict={dict} />
       <Services dict={dict} />
       <TechStack dict={dict} />
+      <LiveMetricsSection locale={locale} />
       <Philosophy dict={dict} />
       <ProcessSteps dict={dict} />
       <Markets dict={dict} />
