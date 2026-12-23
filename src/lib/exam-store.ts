@@ -10,6 +10,7 @@ export interface ExamSubmission {
   total?: number;
   percentage?: number;
   passed?: boolean;
+  disqualified?: boolean;
   submittedAt?: string;
 }
 
@@ -56,10 +57,11 @@ export async function registerCandidate(
 export async function saveExamResult(
   candidateId: string,
   score: number,
-  total: number
+  total: number,
+  disqualified = false
 ): Promise<ExamSubmission | null> {
   const percentage = Math.round((score / total) * 100);
-  const passed = percentage >= 80;
+  const passed = !disqualified && percentage >= 80;
 
   if (process.env.DATABASE_URL) {
     const updated = await prisma.examSubmission.update({
@@ -69,6 +71,7 @@ export async function saveExamResult(
         total,
         percentage,
         passed,
+        disqualified,
         submittedAt: new Date(),
       },
     });
@@ -82,6 +85,7 @@ export async function saveExamResult(
       total: updated.total ?? undefined,
       percentage: updated.percentage ?? undefined,
       passed: updated.passed ?? undefined,
+      disqualified: updated.disqualified,
       submittedAt: updated.submittedAt?.toISOString(),
     };
   }
@@ -92,6 +96,7 @@ export async function saveExamResult(
   target.total = total;
   target.percentage = percentage;
   target.passed = passed;
+  target.disqualified = disqualified;
   target.submittedAt = new Date().toISOString();
   return target;
 }
@@ -111,6 +116,7 @@ export async function getAllSubmissions(): Promise<ExamSubmission[]> {
       total: r.total ?? undefined,
       percentage: r.percentage ?? undefined,
       passed: r.passed ?? undefined,
+      disqualified: r.disqualified,
       submittedAt: r.submittedAt?.toISOString(),
     }));
   }

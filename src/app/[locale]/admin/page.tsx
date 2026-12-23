@@ -1,51 +1,74 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { Lock, RefreshCw, CheckCircle2, XCircle, Mail } from "lucide-react";
+import { useState, useEffect, FormEvent } from "react";
+import { SessionProvider, useSession, signIn, signOut } from "next-auth/react";
+import {
+  Lock,
+  RefreshCw,
+  CheckCircle2,
+  XCircle,
+  Mail,
+  ShieldAlert,
+  LogOut,
+} from "lucide-react";
 import type { ExamSubmission } from "@/lib/exam-store";
 
-export default function AdminPage() {
+function AdminDashboard() {
+  const { status } = useSession();
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
-  const [authed, setAuthed] = useState(false);
   const [error, setError] = useState("");
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [loading, setLoading] = useState(false);
 
-  async function fetchResults(lgn: string, pwd: string) {
+  async function fetchResults() {
     setLoading(true);
-    setError("");
     try {
-      const res = await fetch("/api/exam/results", {
-        headers: {
-          "x-admin-login": lgn,
-          "x-admin-password": pwd,
-        },
-      });
-      if (!res.ok) {
-        setError("Неверный логин или пароль администратора");
-        setAuthed(false);
-        return;
+      const res = await fetch("/api/exam/results");
+      if (res.ok) {
+        const data = await res.json();
+        setSubmissions(data.submissions ?? []);
       }
-      const data = await res.json();
-      setSubmissions(data.submissions ?? []);
-      setAuthed(true);
-    } catch {
-      setError("Ошибка сети");
     } finally {
       setLoading(false);
     }
   }
 
-  function handleLogin(e: FormEvent) {
+  useEffect(() => {
+    if (status === "authenticated") {
+      fetchResults();
+    }
+  }, [status]);
+
+  async function handleLogin(e: FormEvent) {
     e.preventDefault();
-    fetchResults(login, password);
+    setError("");
+    setLoading(true);
+    const res = await signIn("credentials", {
+      login,
+      password,
+      redirect: false,
+    });
+    setLoading(false);
+    if (res?.error) {
+      setError("Неверный логин или пароль администратора");
+    } else {
+      fetchResults();
+    }
+  }
+
+  if (status === "loading") {
+    return (
+      <section className="bg-surface py-24 min-h-[75vh] flex items-center justify-center">
+        <div className="font-mono text-sm text-slate-500">Загрузка сессии...</div>
+      </section>
+    );
   }
 
   return (
     <section className="bg-surface py-16 sm:py-24 min-h-[75vh]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {!authed ? (
+        {status !== "authenticated" ? (
           <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-white">
               <Lock className="h-5 w-5 text-blue-300" />
@@ -94,14 +117,24 @@ export default function AdminPage() {
                   Результаты экзамена ({submissions.length})
                 </h1>
               </div>
-              <button
-                type="button"
-                onClick={() => fetchResults(login, password)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-xs font-mono font-semibold text-navy hover:bg-slate-100"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-                Обновить
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={fetchResults}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-xs font-mono font-semibold text-navy hover:bg-slate-100"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+                  Обновить
+                </button>
+                <button
+                  type="button"
+                  onClick={() => signOut({ redirect: false })}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-mono font-semibold text-slate-600 hover:text-red-600"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Выйти
+                </button>
+              </div>
             </div>
 
             {submissions.length === 0 ? (
@@ -146,7 +179,12 @@ export default function AdminPage() {
                             : "В процессе"}
                         </td>
                         <td className="py-3.5 pr-4">
-                          {s.passed === undefined ? (
+                          {s.disqualified ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-700">
+                              <ShieldAlert className="h-3.5 w-3.5" />
+                              Аннулирован
+                            </span>
+                          ) : s.passed === undefined ? (
                             <span className="text-xs font-mono text-slate-400">
                               Ожидает
                             </span>
@@ -156,7 +194,7 @@ export default function AdminPage() {
                               Сдан
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
                               <XCircle className="h-3.5 w-3.5" />
                               Не сдан
                             </span>
@@ -175,5 +213,13 @@ export default function AdminPage() {
         )}
       </div>
     </section>
+  );
+}
+
+export default function AdminPage() {
+  return (
+    <SessionProvider>
+      <AdminDashboard />
+    </SessionProvider>
   );
 }

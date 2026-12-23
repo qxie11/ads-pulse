@@ -60,6 +60,15 @@ function ExamContent() {
           const next = v + 1;
           if (next >= 2) {
             setDisqualified(true);
+            fetch("/api/exam/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                candidateId: candidate.candidateId,
+                answers,
+                disqualified: true,
+              }),
+            }).catch(() => {});
           }
           return next;
         });

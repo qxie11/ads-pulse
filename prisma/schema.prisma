@@ -16,6 +16,7 @@ model ExamSubmission {
   total        Int?
   percentage   Int?
   passed       Boolean?
+  disqualified Boolean   @default(false)
   registeredAt DateTime  @default(now())
   submittedAt  DateTime?
 }

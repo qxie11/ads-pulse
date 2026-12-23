@@ -7,6 +7,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const candidateId = String(body?.candidateId ?? "");
     const answers = (body?.answers ?? {}) as Record<string, number>;
+    const disqualified = Boolean(body?.disqualified);
 
     if (!candidateId) {
       return NextResponse.json({ error: "Missing candidateId" }, { status: 400 });
@@ -19,7 +20,12 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const saved = await saveExamResult(candidateId, score, EXAM_QUESTIONS.length);
+    const saved = await saveExamResult(
+      candidateId,
+      score,
+      EXAM_QUESTIONS.length,
+      disqualified
+    );
     if (!saved) {
       return NextResponse.json({ error: "Candidate not found" }, { status: 404 });
     }
@@ -29,6 +35,7 @@ export async function POST(request: NextRequest) {
       total: saved.total,
       percentage: saved.percentage,
       passed: saved.passed,
+      disqualified: saved.disqualified,
     });
   } catch {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
