@@ -1,5 +1,21 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return {
+    title: `${dict.pages.termsTitle} — Ads Pulse`,
+    description: dict.pages.termsP1,
+    alternates: { canonical: `https://adspulse.eu/${locale}/terms` },
+  };
+}
 
 export default async function TermsPage({
   params,

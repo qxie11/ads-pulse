@@ -1,9 +1,25 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Philosophy } from "@/components/Philosophy";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const dict = getDictionary(locale);
+  return {
+    title: `${dict.nav.cases} — Ads Pulse`,
+    description: dict.cases.subtitle,
+    alternates: { canonical: `https://adspulse.eu/${locale}/cases` },
+  };
+}
 
 export default async function CasesPage({
   params,
