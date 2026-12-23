@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, FormEvent, Suspense } from "react";
 import { useSearchParams, useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -28,7 +28,7 @@ interface ExamResult {
   passed: boolean;
 }
 
-export default function ExamPage() {
+function ExamContent() {
   const searchParams = useSearchParams();
   const params = useParams();
   const token = searchParams.get("token");
@@ -365,5 +365,13 @@ export default function ExamPage() {
         )}
       </div>
     </section>
+  );
+}
+
+export default function ExamPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[80vh] bg-surface" />}>
+      <ExamContent />
+    </Suspense>
   );
 }
