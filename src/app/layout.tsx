@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
+import { Inter, Montserrat, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,7 +8,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Manrope({
+const spaceGrotesk = Montserrat({
   subsets: ["latin", "cyrillic"],
   variable: "--font-space-grotesk",
   display: "swap",
