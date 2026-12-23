@@ -39,7 +39,7 @@ export default async function BlogPage({
         eyebrow={ui.eyebrow}
         title={ui.title}
         subtitle={ui.subtitle}
-        variant="helix"
+        variant="network"
       />
 
       <section className="bg-surface py-16 sm:py-24">

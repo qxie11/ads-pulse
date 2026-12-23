@@ -364,7 +364,93 @@ export function getBlogUi(locale: Locale): BlogUi {
   return BLOG_UI[locale] ?? BLOG_UI.en;
 }
 
+const LOCALE_TITLES: Partial<Record<Locale, Record<string, { title: string; excerpt: string }>>> = {
+  cs: {
+    "creative-is-90-percent-of-media-buying": {
+      title: "Proč kreativa určuje 90 % výsledku v performance marketingu",
+      excerpt: "Detailní rozbor 4 prvků silné kreativy (Hook, Úhel, Důkaz, CTA) a proč nastavení cílení nezachrání slabé video.",
+    },
+    "short-conversion-windows-in-igaming-and-nutra": {
+      title: "Krátká konverzní okna (3–10 minut): jak zachytit horký traffic",
+      excerpt: "Proč media buyeři používají okna 3–5 minut pro doplňky stravy a 9–10 minut pro high-ticket nabídky.",
+    },
+    "tier-1-vs-tier-3-unit-economics": {
+      title: "Výběr geo: Tier-1 vs Tier-3 pohledem jednotkové ekonomiky",
+      excerpt: "Proč nevybírat zemi podle levných kliků — počítáme marži, lokalizaci značky a logistiku.",
+    },
+    "audience-research-via-local-marketplaces": {
+      title: "Výzkum publika bez domněnek: analýza lokálních tržišť",
+      excerpt: "Jak získat reálné argumenty a námitky zákazníků z recenzí pod IP cílové země.",
+    },
+    "scaling-rules-roi-30-to-50-percent": {
+      title: "Kdy škálovat a kdy zastavit: pravidlo ROI 30–50 % vs 5–10 %",
+      excerpt: "Disciplinovaný rámec rozpočtu od testu 200–300 € až po ziskové multi-geo škálování.",
+    },
+    "intent-vs-awareness-traffic-architecture": {
+      title: "Intent vs Awareness: kombinace Google Search a Paid Social",
+      excerpt: "Jak horká poptávka z vyhledávání a studené oslovení na sociálních sítích tvoří jeden celek.",
+    },
+  },
+  de: {
+    "creative-is-90-percent-of-media-buying": {
+      title: "Warum das Creative 90 % des Performance-Erfolgs bestimmt",
+      excerpt: "Tiefenanalyse der 4 Elemente starker Ads (Hook, Angle, Proof, CTA) und warum Targeting schwache Creatives nicht rettet.",
+    },
+    "short-conversion-windows-in-igaming-and-nutra": {
+      title: "Kurze Conversion-Fenster (3–10 Minuten): Heißen Traffic abfangen",
+      excerpt: "Warum Media Buyer 3–5 Minuten für Supplements und 9–10 Minuten für High-Ticket-Offers nutzen.",
+    },
+    "tier-1-vs-tier-3-unit-economics": {
+      title: "Geo-Auswahl: Tier-1 vs. Tier-3 aus Sicht der Unit Economics",
+      excerpt: "Warum billige Klicks täuschen — Marge, Lokalisierung und Logistik richtig kalkulieren.",
+    },
+    "audience-research-via-local-marketplaces": {
+      title: "Zielgruppenanalyse ohne Raten: Lokale Marktplätze auswerten",
+      excerpt: "Wie man echte Kaufmotive und Einwände aus Bewertungen unter der Ziel-IP extrahiert.",
+    },
+    "scaling-rules-roi-30-to-50-percent": {
+      title: "Wann skalieren, wann stoppen: Die 30–50 % vs. 5–10 % ROI-Regel",
+      excerpt: "Klare Budget-Steuerung vom 200–300 € Test bis zur profitablen Multi-Geo-Skalierung.",
+    },
+    "intent-vs-awareness-traffic-architecture": {
+      title: "Intent vs. Awareness: Google Search und Paid Social kombinieren",
+      excerpt: "Wie heiße Suchanfragen und kalte Social-Reichweite in einem Funnel zusammenspielen.",
+    },
+  },
+  pl: {
+    "creative-is-90-percent-of-media-buying": {
+      title: "Dlaczego kreacja odpowiada za 90% wyniku w performance marketingu",
+      excerpt: "Analiza 4 elementów skutecznej reklamy (Hook, Angle, Proof, CTA) i dlaczego targetowanie nie uratuje słabej kreacji.",
+    },
+    "short-conversion-windows-in-igaming-and-nutra": {
+      title: "Krótkie okna konwersji (3–10 minut): jak łapać gorący ruch",
+      excerpt: "Dlaczego media buyerzy stosują okna 3–5 minut dla suplementów i 9–10 minut dla ofert high-ticket.",
+    },
+    "tier-1-vs-tier-3-unit-economics": {
+      title: "Wybór geo: Tier-1 vs Tier-3 okiem ekonomiki jednostkowej",
+      excerpt: "Dlaczego nie warto wybierać kraju po tanim kliknięciu — liczymy marżę, lokalizację i logistykę.",
+    },
+    "audience-research-via-local-marketplaces": {
+      title: "Badanie grupy docelowej bez zgadywania: analiza marketplace’ów",
+      excerpt: "Jak wyciągać prawdziwe obiekcje i argumenty z opinii pod IP wybranego kraju.",
+    },
+    "scaling-rules-roi-30-to-50-percent": {
+      title: "Kiedy skalować, a kiedy zatrzymać: zasada ROI 30–50% vs 5–10%",
+      excerpt: "Konkretny framework budżetowy od testu za 200–300 € do skalowania multi-geo.",
+    },
+    "intent-vs-awareness-traffic-architecture": {
+      title: "Intent vs Awareness: łączenie Google Search i Paid Social",
+      excerpt: "Jak gorący popyt z wyszukiwarki i zimny ruch z social mediów wzmacniają ten sam lejek.",
+    },
+  },
+};
+
 export function getBlogPosts(locale: Locale): BlogPost[] {
   if (locale === "ru" || locale === "uk") return RU_POSTS;
-  return EN_POSTS;
+  const overrides = LOCALE_TITLES[locale];
+  if (!overrides) return EN_POSTS;
+  return EN_POSTS.map((post) => {
+    const tr = overrides[post.slug];
+    return tr ? { ...post, title: tr.title, excerpt: tr.excerpt } : post;
+  });
 }

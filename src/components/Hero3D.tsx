@@ -9,7 +9,8 @@ export type Hero3DVariant =
   | "octahedron"
   | "torus"
   | "helix"
-  | "cube";
+  | "cube"
+  | "network";
 
 interface Hero3DProps {
   variant?: Hero3DVariant;
@@ -172,6 +173,23 @@ export function Hero3D({ variant = "globe", light = false }: Hero3DProps) {
       );
       orbit.rotation.x = Math.PI / 2.2;
       group.add(orbit);
+    } else if (variant === "network") {
+      // Blog: 3D knowledge matrix of floating wireframe planes & data nodes
+      for (let i = 0; i < 5; i++) {
+        const plane = new THREE.Mesh(
+          new THREE.BoxGeometry(1.3, 0.85, 0.04),
+          new THREE.MeshBasicMaterial({
+            color: i % 2 === 0 ? accentColor : wireColor,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.55,
+          })
+        );
+        const angle = (i / 5) * Math.PI * 2;
+        plane.position.set(Math.cos(angle) * 1.15, (i - 2) * 0.35, Math.sin(angle) * 1.15);
+        plane.rotation.y = -angle;
+        group.add(plane);
+      }
     }
 
     let mouseX = 0;
