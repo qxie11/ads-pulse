@@ -1,0 +1,167 @@
+"use client";
+
+import { useState, FormEvent } from "react";
+import { Lock, RefreshCw, CheckCircle2, XCircle, Mail } from "lucide-react";
+import type { ExamSubmission } from "@/lib/exam-store";
+
+export default function AdminPage() {
+  const [password, setPassword] = useState("");
+  const [authed, setAuthed] = useState(false);
+  const [error, setError] = useState("");
+  const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  async function fetchResults(pwd: string) {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/exam/results", {
+        headers: { "x-admin-password": pwd },
+      });
+      if (!res.ok) {
+        setError("Неверный пароль администратора");
+        setAuthed(false);
+        return;
+      }
+      const data = await res.json();
+      setSubmissions(data.submissions ?? []);
+      setAuthed(true);
+    } catch {
+      setError("Ошибка сети");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleLogin(e: FormEvent) {
+    e.preventDefault();
+    fetchResults(password);
+  }
+
+  return (
+    <section className="bg-surface py-16 sm:py-24 min-h-[75vh]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {!authed ? (
+          <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-white">
+              <Lock className="h-5 w-5 text-blue-300" />
+            </div>
+            <h1 className="mt-4 font-display text-2xl font-bold text-navy">
+              Админка экзамена
+            </h1>
+            <p className="mt-2 text-sm text-slate-600">
+              Введите пароль администратора (по умолчанию: <code>adspulse-admin</code>).
+            </p>
+            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              <input
+                required
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Пароль"
+                className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy focus:border-accent focus:outline-none"
+              />
+              {error && <p className="text-xs text-red-600">{error}</p>}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white shadow-[0_4px_0_#040A14] hover:bg-navy-800"
+              >
+                {loading ? "Вход..." : "Войти"}
+              </button>
+            </form>
+          </div>
+        ) : (
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-widest text-accent">
+                  Admin Dashboard
+                </p>
+                <h1 className="mt-1 font-display text-2xl font-bold text-navy">
+                  Результаты экзамена ({submissions.length})
+                </h1>
+              </div>
+              <button
+                type="button"
+                onClick={() => fetchResults(password)}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-xs font-mono font-semibold text-navy hover:bg-slate-100"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+                Обновить
+              </button>
+            </div>
+
+            {submissions.length === 0 ? (
+              <p className="py-12 text-center text-sm text-slate-500">
+                Пока нет зарегистрированных участников.
+              </p>
+            ) : (
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
+                      <th className="py-3 pr-4">Кандидат</th>
+                      <th className="py-3 pr-4">Email</th>
+                      <th className="py-3 pr-4">Письмо</th>
+                      <th className="py-3 pr-4">Баллы</th>
+                      <th className="py-3 pr-4">Статус</th>
+                      <th className="py-3">Дата</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {submissions.map((s) => (
+                      <tr key={s.id} className="hover:bg-surface/60">
+                        <td className="py-3.5 pr-4 font-semibold text-navy">
+                          {s.name}
+                        </td>
+                        <td className="py-3.5 pr-4 font-mono text-xs text-slate-600">
+                          {s.email}
+                        </td>
+                        <td className="py-3.5 pr-4">
+                          <span
+                            className={`inline-flex items-center gap-1 text-xs font-mono ${
+                              s.emailSent ? "text-emerald-600" : "text-slate-400"
+                            }`}
+                          >
+                            <Mail className="h-3.5 w-3.5" />
+                            {s.emailSent ? "Отправлено" : "Лог"}
+                          </span>
+                        </td>
+                        <td className="py-3.5 pr-4 font-mono font-semibold text-navy">
+                          {s.score !== undefined
+                            ? `${s.score}/${s.total} (${s.percentage}%)`
+                            : "В процессе"}
+                        </td>
+                        <td className="py-3.5 pr-4">
+                          {s.passed === undefined ? (
+                            <span className="text-xs font-mono text-slate-400">
+                              Ожидает
+                            </span>
+                          ) : s.passed ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              Сдан
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">
+                              <XCircle className="h-3.5 w-3.5" />
+                              Не сдан
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3.5 font-mono text-xs text-slate-500">
+                          {new Date(s.submittedAt || s.registeredAt).toLocaleString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
