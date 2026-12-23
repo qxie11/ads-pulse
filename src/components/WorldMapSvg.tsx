@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { geoMercator, geoNaturalEarth1, geoPath } from "d3-geo";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import worldData from "world-atlas/countries-110m.json";
 import { Plus, Minus } from "lucide-react";
 
 interface WorldMapSvgProps {
@@ -9,131 +13,116 @@ interface WorldMapSvgProps {
   onSelectRegion: (id: string) => void;
 }
 
-interface CountryShape {
-  id: string;
+interface CountryMeta {
   name: string;
-  locale?: string;
+  locale: string;
   region: string;
-  d: string;
   fill: string;
   stroke: string;
-  hub?: [number, number];
+  coords: [number, number]; // [lon, lat]
 }
 
-const COUNTRIES: CountryShape[] = [
-  {
-    id: "UK",
+// ISO 3166-1 numeric codes for our 9 supported language markets
+const LANGUAGE_COUNTRIES: Record<string, CountryMeta> = {
+  "826": {
     name: "United Kingdom (EN)",
     locale: "en",
     region: "europe",
-    d: "M 185 110 L 210 95 L 222 120 L 215 155 L 235 170 L 225 190 L 188 188 L 195 162 L 182 140 Z",
-    fill: "rgba(99, 102, 241, 0.35)",
+    fill: "rgba(99, 102, 241, 0.38)",
     stroke: "#818CF8",
-    hub: [212, 168],
+    coords: [-0.12, 51.5],
   },
-  {
-    id: "FR",
+  "250": {
     name: "France (FR)",
     locale: "fr",
     region: "europe",
-    d: "M 205 202 L 265 190 L 292 215 L 285 258 L 245 272 L 210 252 L 215 225 Z",
-    fill: "rgba(99, 102, 241, 0.35)",
+    fill: "rgba(99, 102, 241, 0.38)",
     stroke: "#818CF8",
-    hub: [248, 224],
+    coords: [2.35, 48.85],
   },
-  {
-    id: "ES",
+  "724": {
     name: "Spain (ES)",
     locale: "es",
     region: "europe",
-    d: "M 152 265 L 232 260 L 242 292 L 212 325 L 158 322 L 145 292 Z",
-    fill: "rgba(20, 184, 166, 0.32)",
+    fill: "rgba(20, 184, 166, 0.35)",
     stroke: "#2DD4BF",
-    hub: [194, 292],
+    coords: [-3.7, 40.4],
   },
-  {
-    id: "DE",
+  "276": {
     name: "Germany (DE)",
     locale: "de",
     region: "europe",
-    d: "M 282 155 L 335 152 L 348 195 L 332 225 L 288 220 L 275 188 Z",
-    fill: "rgba(99, 102, 241, 0.38)",
+    fill: "rgba(99, 102, 241, 0.42)",
     stroke: "#818CF8",
-    hub: [315, 182],
+    coords: [13.4, 52.52],
   },
-  {
-    id: "CZ",
+  "203": {
     name: "Czech Republic (CS)",
     locale: "cs",
     region: "europe",
-    d: "M 332 198 L 372 195 L 382 215 L 348 224 L 328 214 Z",
-    fill: "rgba(132, 204, 22, 0.32)",
+    fill: "rgba(132, 204, 22, 0.35)",
     stroke: "#A3E635",
-    hub: [354, 208],
+    coords: [14.43, 50.07],
   },
-  {
-    id: "PL",
+  "616": {
     name: "Poland (PL)",
     locale: "pl",
     region: "europe",
-    d: "M 342 145 L 408 142 L 422 182 L 382 196 L 338 186 Z",
-    fill: "rgba(132, 204, 22, 0.32)",
+    fill: "rgba(132, 204, 22, 0.35)",
     stroke: "#A3E635",
-    hub: [382, 166],
+    coords: [21.01, 52.23],
   },
-  {
-    id: "IT",
+  "380": {
     name: "Italy (IT)",
     locale: "it",
     region: "europe",
-    d: "M 292 235 L 330 232 L 352 275 L 372 308 L 355 322 L 332 288 L 302 262 Z",
-    fill: "rgba(20, 184, 166, 0.32)",
+    fill: "rgba(20, 184, 166, 0.35)",
     stroke: "#2DD4BF",
-    hub: [324, 272],
+    coords: [12.49, 41.9],
   },
-  {
-    id: "UA",
+  "804": {
     name: "Ukraine (UK)",
     locale: "uk",
     region: "cis",
-    d: "M 422 178 L 515 172 L 545 205 L 515 235 L 445 230 L 418 205 Z",
-    fill: "rgba(192, 132, 252, 0.28)",
+    fill: "rgba(192, 132, 252, 0.32)",
     stroke: "#C084FC",
-    hub: [478, 198],
+    coords: [30.52, 50.45],
   },
-  {
-    id: "RU",
+  "643": {
     name: "CIS / RU (RU)",
     locale: "ru",
     region: "cis",
-    d: "M 440 55 L 780 42 L 890 120 L 820 195 L 620 195 L 545 170 L 435 150 L 420 95 Z",
-    fill: "rgba(192, 132, 252, 0.16)",
+    fill: "rgba(192, 132, 252, 0.18)",
     stroke: "#9333EA",
-    hub: [565, 132],
+    coords: [37.61, 55.75],
   },
-  // Background context countries
-  {
-    id: "NORDICS",
-    name: "Nordics",
-    region: "europe",
-    d: "M 285 65 L 385 45 L 425 85 L 385 128 L 325 135 L 280 112 Z",
-    fill: "rgba(56, 189, 248, 0.18)",
-    stroke: "#38BDF8",
-  },
-  {
-    id: "KZ",
-    name: "Central Asia",
-    region: "cis",
-    d: "M 605 198 L 795 182 L 845 235 L 760 282 L 625 268 L 590 232 Z",
-    fill: "rgba(192, 132, 252, 0.22)",
-    stroke: "#A855F7",
-  },
-];
+};
 
 export function WorldMapSvg({ activeRegion, onSelectRegion }: WorldMapSvgProps) {
   const [viewMode, setViewMode] = useState<"europe" | "world">("europe");
   const [zoom, setZoom] = useState(1);
   const [hovered, setHovered] = useState<string | null>(null);
+
+  const countries = useMemo(() => {
+    const topo = worldData as unknown as Topology<{
+      countries: GeometryCollection;
+    }>;
+    return feature(topo, topo.objects.countries).features;
+  }, []);
+
+  const { pathGenerator, projection } = useMemo(() => {
+    if (viewMode === "europe") {
+      const proj = geoMercator()
+        .center([24, 52])
+        .scale(480 * zoom)
+        .translate([480, 210]);
+      return { pathGenerator: geoPath().projection(proj), projection: proj };
+    }
+    const proj = geoNaturalEarth1()
+      .scale(175 * zoom)
+      .translate([480, 210]);
+    return { pathGenerator: geoPath().projection(proj), projection: proj };
+  }, [viewMode, zoom]);
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#080D1A] shadow-xl">
@@ -144,7 +133,7 @@ export function WorldMapSvg({ activeRegion, onSelectRegion }: WorldMapSvgProps) 
             type="button"
             onClick={() => {
               setViewMode("europe");
-              setZoom(1.15);
+              setZoom(1);
             }}
             className={`rounded-full px-3.5 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors ${
               viewMode === "europe"
@@ -173,7 +162,7 @@ export function WorldMapSvg({ activeRegion, onSelectRegion }: WorldMapSvgProps) 
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.min(1.55, +(z + 0.15).toFixed(2)))}
+            onClick={() => setZoom((z) => Math.min(1.8, +(z + 0.2).toFixed(2)))}
             className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-navy/90 text-slate-200 hover:border-blue-400 hover:text-white"
             aria-label="Zoom in"
           >
@@ -181,7 +170,7 @@ export function WorldMapSvg({ activeRegion, onSelectRegion }: WorldMapSvgProps) 
           </button>
           <button
             type="button"
-            onClick={() => setZoom((z) => Math.max(0.9, +(z - 0.15).toFixed(2)))}
+            onClick={() => setZoom((z) => Math.max(0.8, +(z - 0.2).toFixed(2)))}
             className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-navy/90 text-slate-200 hover:border-blue-400 hover:text-white"
             aria-label="Zoom out"
           >
@@ -190,80 +179,88 @@ export function WorldMapSvg({ activeRegion, onSelectRegion }: WorldMapSvgProps) 
         </div>
       </div>
 
-      {/* Hovered Country Pill */}
       {hovered && (
         <div className="pointer-events-none absolute bottom-4 left-4 z-20 rounded-lg border border-blue-400/40 bg-navy/90 px-3 py-1.5 text-xs font-mono text-blue-200 backdrop-blur-md">
           {hovered}
         </div>
       )}
 
-      <div className="overflow-hidden">
-        <svg
-          viewBox="0 0 960 370"
-          style={{
-            transform: `scale(${zoom})`,
-            transformOrigin: viewMode === "europe" ? "38% 52%" : "50% 50%",
-          }}
-          className="w-full h-auto transition-transform duration-300 ease-out"
-          role="img"
-          aria-label="European and CIS Language Markets Map"
-        >
-          <defs>
-            <pattern id="geo-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-              <path
-                d="M 48 0 L 0 0 0 48"
-                fill="none"
-                stroke="rgba(148,163,184,0.08)"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="960" height="370" fill="url(#geo-grid)" />
+      <svg
+        viewBox="0 0 960 400"
+        className="w-full h-auto"
+        role="img"
+        aria-label="Real Geographic Map of Supported Markets"
+      >
+        <defs>
+          <pattern id="geo-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path
+              d="M 48 0 L 0 0 0 48"
+              fill="none"
+              stroke="rgba(148,163,184,0.08)"
+              strokeWidth="1"
+            />
+          </pattern>
+        </defs>
+        <rect width="960" height="400" fill="url(#geo-grid)" />
 
-          {COUNTRIES.map((c) => {
-            const isActive = activeRegion === c.region;
-            const content = (
+        {/* Real Country Contours */}
+        {countries.map((geo, idx) => {
+          const id = String(geo.id ?? idx);
+          if (id === "010") return null; // skip Antarctica
+          const meta = LANGUAGE_COUNTRIES[id];
+          const d = pathGenerator(geo) ?? "";
+          if (!d) return null;
+
+          if (!meta) {
+            return (
+              <path
+                key={id}
+                d={d}
+                fill="#0F172A"
+                stroke="#1E293B"
+                strokeWidth={0.7}
+              />
+            );
+          }
+
+          const isActive = activeRegion === meta.region;
+          const pt = projection(meta.coords);
+
+          return (
+            <Link key={id} href={`/${meta.locale}`}>
               <g
-                onMouseEnter={() => setHovered(c.name)}
+                onMouseEnter={() => setHovered(meta.name)}
                 onMouseLeave={() => setHovered(null)}
-                onClick={() => onSelectRegion(c.region)}
+                onClick={() => onSelectRegion(meta.region)}
                 className="cursor-pointer group"
               >
                 <path
-                  d={c.d}
-                  fill={c.fill}
-                  stroke={c.stroke}
-                  strokeWidth={isActive ? 1.8 : 1.1}
+                  d={d}
+                  fill={meta.fill}
+                  stroke={meta.stroke}
+                  strokeWidth={isActive ? 1.6 : 1.1}
                   className="transition-all duration-200 group-hover:brightness-125"
                 />
-                {c.hub && (
+                {pt && (
                   <g>
                     <rect
-                      x={c.hub[0] - 5}
-                      y={c.hub[1] - 5}
-                      width="10"
-                      height="10"
+                      x={pt[0] - 4.5}
+                      y={pt[1] - 4.5}
+                      width="9"
+                      height="9"
                       rx="2"
                       fill="#0A1628"
-                      stroke={c.stroke}
+                      stroke={meta.stroke}
                       strokeWidth="1.5"
                     />
-                    <circle cx={c.hub[0]} cy={c.hub[1]} r="2" fill="#FFFFFF" />
+                    <circle cx={pt[0]} cy={pt[1]} r="1.8" fill="#FFFFFF" />
                   </g>
                 )}
               </g>
-            );
-
-            return c.locale ? (
-              <Link key={c.id} href={`/${c.locale}`}>
-                {content}
-              </Link>
-            ) : (
-              <g key={c.id}>{content}</g>
-            );
-          })}
-        </svg>
-      </div>
+            </Link>
+          );
+        })}
+      </svg>
     </div>
   );
 }
