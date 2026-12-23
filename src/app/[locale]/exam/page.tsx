@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
+import { useSearchParams, useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
@@ -28,7 +29,15 @@ interface ExamResult {
 }
 
 export default function ExamPage() {
-  const [candidate, setCandidate] = useState<Candidate | null>(null);
+  const searchParams = useSearchParams();
+  const params = useParams();
+  const token = searchParams.get("token");
+  const locale = String(params?.locale ?? "ru");
+
+  const [candidate, setCandidate] = useState<Candidate | null>(
+    token ? { candidateId: token, name: "Кандидат", email: "", emailSent: true } : null
+  );
+  const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [regError, setRegError] = useState("");
@@ -80,13 +89,13 @@ export default function ExamPage() {
       const res = await fetch("/api/exam/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email }),
+        body: JSON.stringify({ name, email, locale }),
       });
       const data = await res.json();
       if (!res.ok) {
         setRegError(data.error || "Ошибка регистрации");
       } else {
-        setCandidate(data);
+        setRegisteredEmail(data.email || email);
       }
     } catch {
       setRegError("Ошибка сети");
@@ -120,7 +129,23 @@ export default function ExamPage() {
   return (
     <section className="min-h-[80vh] bg-surface py-14 sm:py-20 select-none">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        {!candidate ? (
+        {registeredEmail ? (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mx-auto max-w-lg rounded-3xl border border-blue-200 bg-white p-8 sm:p-10 text-center shadow-xl"
+          >
+            <CheckCircle2 className="mx-auto h-12 w-12 text-accent" />
+            <h1 className="mt-4 font-display text-2xl font-bold text-navy">
+              Проверьте вашу почту
+            </h1>
+            <p className="mt-3 text-sm text-slate-600">
+              Мы отправили персональную ссылку для прохождения экзамена на{" "}
+              <strong>{registeredEmail}</strong>. Перейдите по ссылке из письма,
+              чтобы начать тест.
+            </p>
+          </motion.div>
+        ) : !candidate ? (
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

@@ -5,21 +5,25 @@ import { Lock, RefreshCw, CheckCircle2, XCircle, Mail } from "lucide-react";
 import type { ExamSubmission } from "@/lib/exam-store";
 
 export default function AdminPage() {
+  const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [authed, setAuthed] = useState(false);
   const [error, setError] = useState("");
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [loading, setLoading] = useState(false);
 
-  async function fetchResults(pwd: string) {
+  async function fetchResults(lgn: string, pwd: string) {
     setLoading(true);
     setError("");
     try {
       const res = await fetch("/api/exam/results", {
-        headers: { "x-admin-password": pwd },
+        headers: {
+          "x-admin-login": lgn,
+          "x-admin-password": pwd,
+        },
       });
       if (!res.ok) {
-        setError("Неверный пароль администратора");
+        setError("Неверный логин или пароль администратора");
         setAuthed(false);
         return;
       }
@@ -35,7 +39,7 @@ export default function AdminPage() {
 
   function handleLogin(e: FormEvent) {
     e.preventDefault();
-    fetchResults(password);
+    fetchResults(login, password);
   }
 
   return (
@@ -50,9 +54,17 @@ export default function AdminPage() {
               Админка экзамена
             </h1>
             <p className="mt-2 text-sm text-slate-600">
-              Введите пароль администратора (по умолчанию: <code>adspulse-admin</code>).
+              Введите логин и пароль администратора (по умолчанию: <code>admin</code> / <code>123456</code>).
             </p>
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              <input
+                required
+                type="text"
+                value={login}
+                onChange={(e) => setLogin(e.target.value)}
+                placeholder="Логин"
+                className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy focus:border-accent focus:outline-none"
+              />
               <input
                 required
                 type="password"
@@ -84,7 +96,7 @@ export default function AdminPage() {
               </div>
               <button
                 type="button"
-                onClick={() => fetchResults(password)}
+                onClick={() => fetchResults(login, password)}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-surface px-4 py-2 text-xs font-mono font-semibold text-navy hover:bg-slate-100"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
