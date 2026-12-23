@@ -25,8 +25,9 @@ export async function generateMetadata({
   const guide = ONBOARDING_GUIDES.find((g) => g.slug === slug);
   if (!guide || !isValidLocale(locale)) return {};
   return {
-    title: `${guide.title} — Ads Pulse`,
+    title: guide.title,
     description: guide.excerpt.slice(0, 125),
+    metadataBase: new URL(SITE_URL),
     robots: { index: false, follow: false },
     openGraph: {
       type: "article",
@@ -42,6 +43,12 @@ export async function generateMetadata({
           alt: guide.title,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: guide.excerpt.slice(0, 125),
+      images: [`${SITE_URL}/opengraph-image`],
     },
   };
 }
