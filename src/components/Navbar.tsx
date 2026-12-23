@@ -132,51 +132,84 @@ export function Navbar({ locale, dict }: NavbarProps) {
         </button>
       </div>
 
-      {open && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-navy"
-            >
-              {link.label}
-            </Link>
-          ))}
-
-          <div className="pt-2 border-t border-slate-200">
-            <div className="mb-2 px-3 text-[11px] font-mono uppercase tracking-wider text-slate-400">
-              Language
-            </div>
-            <div className="flex flex-wrap gap-1.5 px-3">
-              {LOCALES.map((loc) => (
-                <Link
-                  key={loc}
-                  href={switchLocaleHref(loc)}
-                  onClick={() => setOpen(false)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-mono ${
-                    loc === locale
-                      ? "bg-navy text-white font-semibold"
-                      : "bg-slate-100 text-slate-700"
-                  }`}
-                >
-                  {LOCALE_LABELS[loc].short}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <Link
-            href={`/${locale}/contact`}
-            onClick={() => setOpen(false)}
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-[0_4px_0_#040A14]"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="md:hidden overflow-hidden border-t border-slate-200 bg-navy text-white shadow-2xl"
           >
-            {dict.nav.cta}
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
+            <div className="px-4 py-5 space-y-2">
+              {navLinks.map((link, idx) => {
+                const active = pathname === link.href;
+                return (
+                  <motion.div
+                    key={link.href}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: idx * 0.04, duration: 0.22 }}
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all ${
+                        active
+                          ? "bg-blue-600 text-white shadow-[0_4px_14px_rgba(37,99,235,0.45)]"
+                          : "bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="font-mono text-[11px] text-blue-300">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-display text-base">{link.label}</span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-blue-300" />
+                    </Link>
+                  </motion.div>
+                );
+              })}
+
+              <div className="pt-4 mt-3 border-t border-white/10">
+                <div className="mb-2.5 flex items-center gap-2 px-1 text-[11px] font-mono uppercase tracking-wider text-blue-300">
+                  <Globe className="h-3.5 w-3.5" />
+                  Language
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {LOCALES.map((loc) => (
+                    <Link
+                      key={loc}
+                      href={switchLocaleHref(loc)}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-mono transition-colors ${
+                        loc === locale
+                          ? "bg-blue-600 text-white font-semibold"
+                          : "bg-white/5 text-slate-300 hover:bg-white/10"
+                      }`}
+                    >
+                      <span>{LOCALE_LABELS[loc].short}</span>
+                      <span className="text-[10px] opacity-70 truncate ml-1">
+                        {LOCALE_LABELS[loc].name}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <Link
+                href={`/${locale}/contact`}
+                onClick={() => setOpen(false)}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-sm font-semibold text-navy shadow-[0_4px_0_#94A3B8] active:translate-y-0.5"
+              >
+                {dict.nav.cta}
+                <ArrowUpRight className="h-4 w-4 text-accent" />
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
