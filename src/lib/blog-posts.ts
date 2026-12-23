@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n-types";
+
 export interface BlogPost {
   slug: string;
   category: string;
@@ -8,119 +10,273 @@ export interface BlogPost {
   sections: Array<{ heading: string; body: string }>;
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+const RU_POSTS: BlogPost[] = [
   {
     slug: "creative-is-90-percent-of-media-buying",
     category: "Creative Strategy",
-    readTime: "6 min",
+    readTime: "10 min",
     date: "2026-12-18",
     title: "Почему креатив определяет 90% результата в performance-маркетинге",
     excerpt:
-      "Разбор 4 обязательных элементов сильного креатива (Хук, Угол, Пруф, CTA) и почему тонкая настройка плейсментов не спасёт слабую подачу.",
+      "Глубокий разбор 4 обязательных элементов сильного креатива (Хук, Угол, Пруф, CTA), психологии скролла и почему тонкая настройка плейсментов не спасёт слабую подачу.",
     sections: [
       {
         heading: "1. Алгоритмы сами находят аудиторию через креатив",
-        body: "Современные рекламные платформы (Meta, TikTok, Google) оптимизируют показ на основе первых секунд удержания и вовлечения. Если хук в первые 2–3 секунды не цепляет целевую боль, ни одна ручная настройка устройств или плейсментов не выведет связку в плюс.",
+        body: "Современные рекламные платформы (Meta, TikTok, Google) оптимизируют показ на основе первых секунд удержания и вовлечения. Если хук в первые 2–3 секунды не цепляет целевую боль, ни одна ручная настройка устройств или плейсментов не выведет связку в плюс. Алгоритм считывает реакцию пользователей: досмотры, остановку скролла, клики по прелендингу и глубину чтения.",
       },
       {
         heading: "2. Формула 4 элементов: Хук, Угол, Пруф, CTA",
-        body: "Сильный креатив всегда строится по структуре: (1) Хук — визуальный или текстовый триггер; (2) Угол — конкретный сценарий использования; (3) Пруф — социальное доказательство или демонстрация результата; (4) CTA — понятный призыв к действию, например «Ставь + в сообщение, чтобы подобрали размер».",
+        body: "Сильный креатив всегда строится по чёткой структуре: (1) Хук — визуальный или текстовый триггер, который ломает шаблон в ленте; (2) Угол — конкретный жизненный сценарий или проблема; (3) Пруф — социальное доказательство, отзыв, демонстрация результата или цифры; (4) CTA — понятный призыв к действию, например «Ставь + в сообщение, чтобы подобрали размер».",
+      },
+      {
+        heading: "3. Как тестировать креативы без слива бюджета",
+        body: "При запуске нового оффера мы никогда не меняем несколько переменных одновременно. В одной группе объявлений тестируется 3–5 разных хуков при одинаковом теле видео и одинаковом прелендинге. Только так можно эмпирически понять, что именно снизило CPA и подняло CTR.",
+      },
+      {
+        heading: "4. Выгорание связок и конвейер продакшна",
+        body: "Даже самый удачный креатив на широкую аудиторию выгорает за 10–14 дней при активном спенде. Поэтому команда продакшна должна готовить новые вариации углов заранее — ещё до того, как ROI начнёт проседать к порогу остановки 5–10%.",
       },
     ],
   },
   {
     slug: "short-conversion-windows-in-igaming-and-nutra",
     category: "Media Buying",
-    readTime: "5 min",
+    readTime: "8 min",
     date: "2026-12-15",
     title: "Короткие окна сделки (3–10 минут): как ловить горячий трафик",
     excerpt:
       "Зачем медиабаеры ограничивают окно атрибуции и дожима до 3–5 минут на БАДах и до 9–10 минут на high-ticket офферах.",
     sections: [
       {
-        heading: "Почему нельзя ждать 1–2 дня",
-        body: "В импульсных вертикалях (БАДы, нутра, e-commerce) пользователь принимает решение сразу после клика. Короткие окна сделки позволяют избежать повторных показов одному и тому же человеку и концентрируют бюджет на самых горячих лидах.",
+        heading: "1. Почему нельзя ждать 1–2 дня",
+        body: "В импульсных вертикалях (БАДы, нутра, e-commerce) пользователь принимает решение сразу после клика. Если окно сделки растянуто, система продолжает показывать рекламу тем, кто уже остыл, либо дублирует показы. Короткие окна сделки позволяют избежать повторных показов и концентрируют бюджет на самых горячих лидах.",
       },
       {
-        heading: "Тайминги по вертикалям",
-        body: "Для БАДов оптимальное окно составляет 3–5 минут, тогда как для более дорогих high-ticket продуктов пользователю требуется чуть больше времени на изучение прелендинга — обычно ставят 9–10 минут.",
+        heading: "2. Тайминги по вертикалям: БАДы vs High-Ticket",
+        body: "Для БАДов и массовых товаров импульсного спроса оптимальное окно составляет 3–5 минут. Для более дорогих high-ticket продуктов пользователю требуется больше времени на изучение прелендинга, отзывов и условий доставки — здесь обычно ставят 9–10 минут.",
+      },
+      {
+        heading: "3. Связка короткого окна с прелендингом",
+        body: "Чтобы пользователь успел оставить заявку за 3–5 минут, прелендинг должен загружаться мгновенно (менее 1.5 секунд), иметь чёткий лид-магнит или форму заказа прямо на первом-втором экране и не перегружать человека лишними полями.",
       },
     ],
   },
   {
     slug: "tier-1-vs-tier-3-unit-economics",
     category: "Market Expansion",
-    readTime: "7 min",
+    readTime: "11 min",
     date: "2026-12-10",
     title: "Выбор гео: Tier-1, Tier-2 и Tier-3 глазами юнит-экономики",
     excerpt:
       "Почему нельзя выбирать страну по интуиции или дешевизне клика — считаем маржинальность, локализацию бренда и логистику.",
     sections: [
       {
-        heading: "Что такое тиры стран",
-        body: "Тир — это группировка стран по уровню экономики и покупательской способности. Tier-1 (США, Германия, Великобритания, Канада) даёт высокий LTV, но дорогой CPM. Tier-3 (Индия, Нигерия, Пакистан, Уганда) даёт дешёвый трафик, но низкую платёжеспособность.",
+        heading: "1. Что такое тиры стран",
+        body: "Тир — это группировка стран по уровню экономики, ВВП на душу населения и покупательской способности. Tier-1 (США, Германия, Великобритания, Канада) даёт высокий средний чек и LTV, но дорогой CPM и жёсткую конкуренцию. Tier-3 (Индия, Нигерия, Пакистан, Уганда) даёт дешёвый трафик, но низкий апрув и платёжеспособность.",
       },
       {
-        heading: "Правило выбора страны",
-        body: "Перед запуском в любом новом гео необходимо просчитать полную маржинальность, проверить качество локализации бренда, платёжные методы и реальную логистику на стороне рекламодателя.",
+        heading: "2. Правило выбора страны перед запуском",
+        body: "Перед запуском в любом новом гео необходимо просчитать полную маржинальность (выплата минус стоимость трафика и оборотку), проверить качество локализации бренда на родном языке, локальные платёжные методы и реальную логистику доставки.",
+      },
+      {
+        heading: "3. Роль менеджера по офферам и наставника",
+        body: "В структурированной команде выбор страны не делается в одиночку: менеджер по офферам выдаёт оффер и подтверждает актуальную капасити по стране, техподдержка обеспечивает прокси и инфраструктуру, а финальное одобрение на запуск даёт наставник.",
       },
     ],
   },
   {
     slug: "audience-research-via-local-marketplaces",
     category: "Analytics & CRO",
-    readTime: "5 min",
+    readTime: "9 min",
     date: "2026-12-04",
     title: "Как определять целевую аудиторию без догадок: анализ маркетплейсов",
     excerpt:
       "Практический метод изучения болей, языка и возражений ЦА через отзывы на локальных маркетплейсах под IP целевой страны.",
     sections: [
       {
-        heading: "Почему интуиция обманывает медиабаера",
-        body: "То, что кажется очевидным аргументом в одной стране, может совершенно не работать в другой. Лучший источник реальных формулировок — живые отзывы покупателей на локальных маркетплейсах под IP выбранного гео.",
+        heading: "1. Почему интуиция обманывает медиабаера",
+        body: "То, что кажется очевидным аргументом в одной стране, может совершенно не работать в другой. Лучший источник реальных формулировок — живые отзывы покупателей на локальных маркетплейсах (Amazon, Allegro, Heureka, Mercado Libre) под IP выбранного гео.",
       },
       {
-        heading: "Правило возрастного диапазона",
-        body: "При настройке таргетинга не стоит зажимать алгоритм слишком узкими рамками: минимальный рекомендуемый возрастной диапазон ЦА — не меньше 10 лет.",
+        heading: "2. Извлечение триггеров для хуков",
+        body: "Выписывайте дословные фразы из отзывов на 4–5 звёзд и из негативных отзывов конкурентов. Именно эти формулировки становятся самыми конверсионными заголовками на прелендингах и текстами первых 3 секунд в видеокреативах.",
+      },
+      {
+        heading: "3. Правило возрастного диапазона и устройств",
+        body: "При настройке таргетинга не стоит зажимать алгоритм слишком узкими рамками: минимальный рекомендуемый возрастной диапазон ЦА — не меньше 10 лет. На первом тесте рекомендуется запускаться на все устройства и автоматические плейсменты.",
       },
     ],
   },
   {
     slug: "scaling-rules-roi-30-to-50-percent",
     category: "Scaling",
-    readTime: "6 min",
+    readTime: "9 min",
     date: "2026-11-28",
     title: "Когда масштабировать и когда стопать: правила ROI 30–50% и 5–10%",
     excerpt:
       "Чёткий фреймворк управления бюджетом: от тестового запуска на 200–300 € до безопасного скейлинга.",
     sections: [
       {
-        heading: "Тестовый бюджет и изоляция переменных",
-        body: "Рекомендуемый бюджет на первый тестовый запуск — 200–300 € на всех устройствах и автоматических плейсментах. Критически важно менять только один параметр за раз, чтобы точно понимать, что повлияло на результат.",
+        heading: "1. Тестовый бюджет и изоляция переменных",
+        body: "Рекомендуемый бюджет на первый тестовый запуск — 200–300 €. Критически важно менять только один параметр за раз, чтобы точно понимать, что именно повлияло на результат — новый креатив, прелендинг или ставка.",
       },
       {
-        heading: "Пороги масштабирования и остановки",
-        body: "Начинать масштабирование стоит при устойчивом ROI ≥ 30–50%. Если по мере роста спенда ROI проседает до 5–10%, масштабирование необходимо немедленно остановить и вернуться к обновлению креативов.",
+        heading: "2. Пороги масштабирования и остановки",
+        body: "Начинать масштабирование стоит только при устойчивом ROI ≥ 30–50% на достаточной выборке лидов. Если по мере роста спенда ROI проседает до 5–10%, масштабирование необходимо немедленно остановить и вернуться к обновлению креативов.",
+      },
+      {
+        heading: "3. Look-alike аудитории как инструмент стабилизации",
+        body: "Когда на аккаунте накоплено достаточно качественных взаимодействий и конверсий, подключение Look-alike аудитории (похожей на тех, кто уже взаимодействовал с аккаунтом) помогает удерживать стабильный CPA на больших бюджетах.",
       },
     ],
   },
   {
     slug: "intent-vs-awareness-traffic-architecture",
     category: "Traffic Sources",
-    readTime: "5 min",
+    readTime: "8 min",
     date: "2026-11-21",
     title: "Intent vs Awareness: как комбинировать Google Search и Paid Social",
     excerpt:
       "В чём фундаментальная разница между горячим поисковым спросом и холодным охватом в социальных сетях.",
     sections: [
       {
-        heading: "Intent-трафик (Google, Яндекс)",
-        body: "Пользователь уже сформулировал запрос и ищет решение. Здесь важна точность ключевых слов, релевантность посадочной страницы и скорость загрузки.",
+        heading: "1. Intent-трафик (Google, Яндекс)",
+        body: "Пользователь уже сформулировал запрос и ищет решение прямо сейчас. Здесь важна точность ключевых слов, релевантность посадочной страницы, скорость загрузки и прозрачное предложение без лишних шагов.",
       },
       {
-        heading: "Awareness-трафик (Instagram, TikTok)",
-        body: "Холодная аудитория, которая ещё не знает о продукте. Задача рекламы — остановить скролл, создать интерес и перевести пользователя в воронку через сильный прелендинг и Look-alike оптимизацию.",
+        heading: "2. Awareness-трафик (Instagram, TikTok)",
+        body: "Холодная аудитория, которая ещё не знает о продукте и не искала его в поиске. Задача рекламы — остановить скролл, создать интерес через боль или выгоду и перевести пользователя в воронку через сильный прелендинг.",
+      },
+      {
+        heading: "3. Синергия каналов в единой BI-системе",
+        body: "Когда Intent и Awareness работают вместе, брендовый поиск растёт за счёт охватов в соцсетях, а ретаргетинг дожимает тех, кто не оставил заявку с первого касания.",
       },
     ],
   },
 ];
+
+const EN_POSTS: BlogPost[] = [
+  {
+    slug: "creative-is-90-percent-of-media-buying",
+    category: "Creative Strategy",
+    readTime: "10 min",
+    date: "2026-12-18",
+    title: "Why Creative Drives 90% of Performance Marketing Outcomes",
+    excerpt:
+      "A deep breakdown of the 4 core elements of a winning ad (Hook, Angle, Proof, CTA) and why micro-targeting cannot save weak creative.",
+    sections: [
+      {
+        heading: "1. Algorithms Find Buyers Through Creative Signals",
+        body: "Modern ad platforms (Meta, TikTok, Google) optimize delivery based on early retention and engagement. If your hook fails to stop the scroll within the first 2–3 seconds, no device or placement tweak will make the campaign profitable.",
+      },
+      {
+        heading: "2. The 4-Element Framework: Hook, Angle, Proof, CTA",
+        body: "High-converting ads follow a strict structure: (1) Hook — pattern-interrupting visual or opening line; (2) Angle — relatable pain point or use case; (3) Proof — social validation, reviews, or numbers; (4) CTA — clear next step.",
+      },
+      {
+        heading: "3. Empirical Testing Without Burning Budget",
+        body: "Never change multiple variables at once. Test 3–5 hooks against the exact same body and pre-lander so you know with certainty what lowered your CPA.",
+      },
+    ],
+  },
+  {
+    slug: "short-conversion-windows-in-igaming-and-nutra",
+    category: "Media Buying",
+    readTime: "8 min",
+    date: "2026-12-15",
+    title: "Short Conversion Windows (3–10 Minutes): Capturing High-Intent Users",
+    excerpt:
+      "Why media buyers use 3–5 minute windows for supplements and 9–10 minutes for high-ticket offers.",
+    sections: [
+      {
+        heading: "1. Avoiding Repeat Impressions",
+        body: "In impulse verticals, users decide immediately after clicking. Short conversion windows prevent wasted repeat impressions and concentrate spend on hot users.",
+      },
+      {
+        heading: "2. Vertical-Specific Timings",
+        body: "Supplements typically perform best with 3–5 minute windows, while high-ticket offers require 9–10 minutes so prospects can review details.",
+      },
+    ],
+  },
+  {
+    slug: "tier-1-vs-tier-3-unit-economics",
+    category: "Market Expansion",
+    readTime: "11 min",
+    date: "2026-12-10",
+    title: "Geo Selection: Tier-1 vs Tier-3 Through Unit Economics",
+    excerpt:
+      "Why you should never pick a country by cheap clicks alone—calculating margin, localization, and logistics.",
+    sections: [
+      {
+        heading: "1. Understanding Country Tiers",
+        body: "Tier-1 markets (US, DE, UK, CA) deliver high LTV with higher CPMs. Tier-3 markets (IN, NG, PK, UG) offer cheap traffic with lower purchasing power.",
+      },
+      {
+        heading: "2. The Golden Rule of Geo Selection",
+        body: "Always calculate net margin, verify native brand localization, and confirm fulfillment logistics before launching.",
+      },
+    ],
+  },
+  {
+    slug: "audience-research-via-local-marketplaces",
+    category: "Analytics & CRO",
+    readTime: "9 min",
+    date: "2026-12-04",
+    title: "Audience Research Without Guesswork: Local Marketplace Mining",
+    excerpt:
+      "How to extract real buyer objections and hooks from local marketplace reviews under a country IP.",
+    sections: [
+      {
+        heading: "1. Why Intuition Fails Across Borders",
+        body: "Local marketplace reviews under the target country IP reveal the exact language, fears, and desires of real buyers.",
+      },
+      {
+        heading: "2. Age Range & Device Rules",
+        body: "Keep age ranges at least 10 years wide and start initial tests on all devices and automatic placements.",
+      },
+    ],
+  },
+  {
+    slug: "scaling-rules-roi-30-to-50-percent",
+    category: "Scaling",
+    readTime: "9 min",
+    date: "2026-11-28",
+    title: "When to Scale and When to Stop: The 30–50% vs 5–10% ROI Rule",
+    excerpt:
+      "A disciplined budget framework from 200–300 € initial tests to profitable multi-geo scaling.",
+    sections: [
+      {
+        heading: "1. Test Budget & Single-Variable Discipline",
+        body: "Start with 200–300 € and change only one parameter at a time to isolate what drives performance.",
+      },
+      {
+        heading: "2. Scale & Stop Thresholds",
+        body: "Scale when ROI is ≥ 30–50%. Stop scaling immediately if ROI drops to 5–10%.",
+      },
+    ],
+  },
+  {
+    slug: "intent-vs-awareness-traffic-architecture",
+    category: "Traffic Sources",
+    readTime: "8 min",
+    date: "2026-11-21",
+    title: "Intent vs Awareness: Combining Google Search and Paid Social",
+    excerpt:
+      "How hot search demand and cold social discovery work together in a unified acquisition funnel.",
+    sections: [
+      {
+        heading: "1. Intent Traffic (Google, Yandex)",
+        body: "Users actively searching for a solution—requiring tight keyword alignment and fast landing pages.",
+      },
+      {
+        heading: "2. Awareness Traffic (Instagram, TikTok)",
+        body: "Cold users discovering a product for the first time—requiring strong creative hooks and Look-alike scaling.",
+      },
+    ],
+  },
+];
+
+export function getBlogPosts(locale: Locale): BlogPost[] {
+  if (locale === "ru" || locale === "uk") return RU_POSTS;
+  return EN_POSTS;
+}

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { getBlogPosts } from "@/lib/blog-posts";
 import { LOCALES, isValidLocale } from "@/lib/i18n";
 
 export function generateStaticParams() {
   const params: Array<{ locale: string; slug: string }> = [];
   for (const locale of LOCALES) {
-    for (const post of BLOG_POSTS) {
+    for (const post of getBlogPosts(locale)) {
       params.push({ locale, slug: post.slug });
     }
   }
@@ -21,8 +21,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
-  if (!post || !isValidLocale(locale)) return {};
+  if (!isValidLocale(locale)) return {};
+  const post = getBlogPosts(locale).find((p) => p.slug === slug);
+  if (!post) return {};
   return {
     title: `${post.title} — Ads Pulse`,
     description: post.excerpt.slice(0, 125),
@@ -39,7 +40,7 @@ export default async function BlogPostPage({
 }) {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) notFound();
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = getBlogPosts(locale).find((p) => p.slug === slug);
   if (!post) notFound();
 
   return (

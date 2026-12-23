@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { TiltCard } from "@/components/TiltCard";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { getBlogPosts } from "@/lib/blog-posts";
 import { isValidLocale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -29,6 +29,7 @@ export default async function BlogPage({
 }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
+  const posts = getBlogPosts(locale);
 
   return (
     <>
@@ -42,7 +43,7 @@ export default async function BlogPage({
       <section className="bg-surface py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {BLOG_POSTS.map((post) => (
+            {posts.map((post) => (
               <Link
                 key={post.slug}
                 href={`/${locale}/blog/${post.slug}`}
