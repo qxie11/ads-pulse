@@ -96,6 +96,26 @@ export const ES_DICT: Dictionary = {
     termsP2: "El contenido de este sitio web es meramente informativo.",
   },
   footer: { tagline: "Performance Marketing y Media Buying Europeo.", company: "Empresa", legal: "Legal", privacy: "Política de privacidad", terms: "Términos de servicio", rights: "Todos los derechos reservados." },
+  techStack: {
+    eyebrow: "Infraestructura de adquisición",
+    title: "Canales y stack de medición",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Telemetría Server-Side", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Automatización creativa", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Pipeline de ejecución",
+    title: "De la hipótesis a la escala en 4 pasos",
+    items: [
+      { step: "01", title: "Auditoría de Unit Economics", desc: "Definimos CPA objetivo, cohortes LTV y compliance antes del primer euro." },
+      { step: "02", title: "Sprint creativo y de embudo", desc: "Producción rápida de creatividades estáticas, motion y UGC con pre-landers." },
+      { step: "03", title: "Split-Testing empírico", desc: "Validación A/B estructurada en todas las fuentes de tráfico." },
+      { step: "04", title: "Escalado multi-geo", desc: "Expansión de presupuesto en cohortes rentables con reporting BI en tiempo real." },
+    ],
+  },
 };
 
 export const FR_DICT: Dictionary = {
@@ -194,6 +214,26 @@ export const FR_DICT: Dictionary = {
     termsP2: "Le contenu de ce site est fourni à titre purement informatif.",
   },
   footer: { tagline: "Performance Marketing & Media Buying Européen.", company: "Entreprise", legal: "Mentions légales", privacy: "Confidentialité", terms: "Conditions d'utilisation", rights: "Tous droits réservés." },
+  techStack: {
+    eyebrow: "Infrastructure d'acquisition",
+    title: "Canaux et stack de tracking",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Télémétrie Server-Side", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Automatisation créative", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Pipeline d'exécution",
+    title: "De l'hypothèse à l'échelle en 4 étapes",
+    items: [
+      { step: "01", title: "Audit Unit Economics", desc: "Nous fixons le CPA cible, les cohortes LTV et la conformité avant le premier euro." },
+      { step: "02", title: "Sprint créatif & tunnel", desc: "Production rapide de créations statiques, motion et UGC avec pre-landers." },
+      { step: "03", title: "Split-Testing empirique", desc: "Validation A/B structurée sur les sources de trafic." },
+      { step: "04", title: "Scaling multi-géo", desc: "Expansion budgétaire sur les cohortes rentables avec reporting BI en temps réel." },
+    ],
+  },
 };
 
 export const UK_DICT: Dictionary = {
@@ -292,4 +332,24 @@ export const UK_DICT: Dictionary = {
     termsP2: "Інформація на сайті має виключно ознайомлювальний характер.",
   },
   footer: { tagline: "Європейський performance-маркетинг та media buying.", company: "Компанія", legal: "Правова інформація", privacy: "Політика конфіденційності", terms: "Умови використання", rights: "Усі права захищено." },
+  techStack: {
+    eyebrow: "Інфраструктура залучення",
+    title: "Канали трафіку та стек аналітики",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Server-Side телеметрія", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Автоматизація креативів", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Пайплайн запуску",
+    title: "Від гіпотези до масштабу за 4 кроки",
+    items: [
+      { step: "01", title: "Аудит юніт-економіки", desc: "Фіксуємо цільовий CPA, когорти LTV та комплаєнс до витрати першого євро." },
+      { step: "02", title: "Креативний і воронковий спринт", desc: "Швидкий продакшн локалізованих static, motion і UGC-зв'язок із прелендингами." },
+      { step: "03", title: "Емпіричне спліт-тестування", desc: "Структурована A/B-валідація по джерелах трафіку." },
+      { step: "04", title: "Мульти-гео масштабування", desc: "Агресивне зростання бюджету у прибуткові когорти з BI-звітністю в реальному часі." },
+    ],
+  },
 };

@@ -21,9 +21,9 @@ export default async function LocaleHomePage({
     <>
       <Hero locale={locale} dict={dict} />
       <Services dict={dict} />
-      <TechStack />
+      <TechStack dict={dict} />
       <Philosophy dict={dict} />
-      <ProcessSteps />
+      <ProcessSteps dict={dict} />
       <Markets dict={dict} />
       <ContactSection dict={dict} />
     </>

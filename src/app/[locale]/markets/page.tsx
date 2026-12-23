@@ -23,7 +23,7 @@ export default async function MarketsPage({
         variant="torus"
       />
       <Markets dict={dict} />
-      <TechStack />
+      <TechStack dict={dict} />
       <ContactSection dict={dict} />
     </>
   );

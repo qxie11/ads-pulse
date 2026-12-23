@@ -96,6 +96,26 @@ export const DE_DICT: Dictionary = {
     termsP2: "Die Inhalte dieser Website dienen ausschließlich Informationszwecken.",
   },
   footer: { tagline: "Europäisches Performance Marketing & Media Buying.", company: "Unternehmen", legal: "Rechtliches", privacy: "Datenschutz", terms: "Nutzungsbedingungen", rights: "Alle Rechte vorbehalten." },
+  techStack: {
+    eyebrow: "Akquise-Infrastruktur",
+    title: "Kanäle & Tracking-Stack",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Server-Side-Telemetrie", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Kreativ-Automatisierung", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Ausführungs-Pipeline",
+    title: "Von der Hypothese zur Skalierung in 4 Schritten",
+    items: [
+      { step: "01", title: "Unit-Economics-Audit", desc: "Wir benchmarken Ziel-CPA, LTV-Kohorten und Compliance vor dem ersten Euro." },
+      { step: "02", title: "Kreativ- & Funnel-Sprint", desc: "Schnelle Produktion lokalisierter Static-, Motion- und UGC-Creatives mit Pre-Landern." },
+      { step: "03", title: "Empirisches Split-Testing", desc: "Strukturierte A/B-Validierung über alle Traffic-Quellen hinweg." },
+      { step: "04", title: "Multi-Geo-Skalierung", desc: "Konsequente Budget-Expansion in profitable Kohorten mit Echtzeit-BI." },
+    ],
+  },
 };
 
 export const PL_DICT: Dictionary = {
@@ -194,6 +214,26 @@ export const PL_DICT: Dictionary = {
     termsP2: "Treści na tej stronie mają charakter wyłącznie informacyjny.",
   },
   footer: { tagline: "Europejski performance marketing i media buying.", company: "Firma", legal: "Informacje prawne", privacy: "Polityka prywatności", terms: "Regulamin", rights: "Wszelkie prawa zastrzeżone." },
+  techStack: {
+    eyebrow: "Infrastruktura akwizycji",
+    title: "Kanały i stack analityczny",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Telemetria Server-Side", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Automatyzacja kreacji", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Pipeline realizacji",
+    title: "Od hipotezy do skali w 4 krokach",
+    items: [
+      { step: "01", title: "Audyt ekonomiki jednostkowej", desc: "Określamy docelowe CPA, kohorty LTV i compliance przed wydaniem pierwszego euro." },
+      { step: "02", title: "Sprint kreatywny i lejkowy", desc: "Szybka produkcja lokalnych kreacji static, wideo i UGC z pre-landerami." },
+      { step: "03", title: "Empiryczne testy split", desc: "Ustrukturyzowana walidacja A/B w różnych źródłach ruchu." },
+      { step: "04", title: "Skalowanie multi-geo", desc: "Agresywne zwiększanie budżetu w rentownych kohortach z raportowaniem BI." },
+    ],
+  },
 };
 
 export const IT_DICT: Dictionary = {
@@ -292,4 +332,24 @@ export const IT_DICT: Dictionary = {
     termsP2: "I contenuti di questo sito hanno scopo puramente informativo.",
   },
   footer: { tagline: "Performance Marketing & Media Buying Europeo.", company: "Azienda", legal: "Note legali", privacy: "Privacy Policy", terms: "Termini di servizio", rights: "Tutti i diritti riservati." },
+  techStack: {
+    eyebrow: "Infrastruttura di acquisizione",
+    title: "Canali e stack di tracking",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Telemetria Server-Side", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Automazione creativa", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Pipeline di esecuzione",
+    title: "Dall'ipotesi alla scala in 4 fasi",
+    items: [
+      { step: "01", title: "Audit Unit Economics", desc: "Definiamo CPA target, coorti LTV e compliance prima di spendere il primo euro." },
+      { step: "02", title: "Sprint creativo e funnel", desc: "Produzione rapida di creatività statiche, motion e UGC con pre-lander." },
+      { step: "03", title: "Split-Testing empirico", desc: "Validazione A/B strutturata sulle fonti di traffico per isolare i formati vincenti." },
+      { step: "04", title: "Scaling multi-geo", desc: "Espansione del budget sulle coorti profittevoli con reportistica BI in tempo reale." },
+    ],
+  },
 };

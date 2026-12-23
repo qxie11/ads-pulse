@@ -226,6 +226,26 @@ const EN_DICT: Dictionary = {
     terms: "Terms of Service",
     rights: "All rights reserved.",
   },
+  techStack: {
+    eyebrow: "Acquisition Infrastructure",
+    title: "Channels & tracking stack",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Server-Side Telemetry", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Creative Automation", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Execution Pipeline",
+    title: "From hypothesis to scale in 4 steps",
+    items: [
+      { step: "01", title: "Unit-Economics Audit", desc: "We benchmark target CPA, LTV cohorts, and compliance requirements before spending a single euro." },
+      { step: "02", title: "Creative & Funnel Sprint", desc: "Rapid production of localized static, motion, and UGC angles paired with custom pre-landers." },
+      { step: "03", title: "Empirical Split-Testing", desc: "Structured A/B validation across traffic sources to isolate winning combinations." },
+      { step: "04", title: "Multi-Geo Scaling", desc: "Aggressive budget expansion into profitable cohorts with real-time BI reporting." },
+    ],
+  },
 };
 
 const CS_DICT: Dictionary = {
@@ -443,6 +463,26 @@ const CS_DICT: Dictionary = {
     terms: "Obchodní podmínky",
     rights: "Všechna práva vyhrazena.",
   },
+  techStack: {
+    eyebrow: "Akviziční infrastruktura",
+    title: "Kanály a měřicí stack",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Server-Side telemetrie", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Automatizace kreativ", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Realizační pipeline",
+    title: "Od hypotézy ke škálování ve 4 krocích",
+    items: [
+      { step: "01", title: "Audit jednotkové ekonomiky", desc: "Stanovíme cílové CPA, LTV kohorty a compliance ještě před utracením prvního eura." },
+      { step: "02", title: "Kreativní a funnel sprint", desc: "Rychlá produkce lokalizovaných statických, motion a UGC kreativ s pre-landery." },
+      { step: "03", title: "Empirické split-testování", desc: "Strukturovaná A/B validace napříč zdroji pro nalezení vítězných kombinací." },
+      { step: "04", title: "Multi-geo škálování", desc: "Agresivní navyšování rozpočtu do ziskových kohort s BI reportingem v reálném čase." },
+    ],
+  },
 };
 
 const RU_DICT: Dictionary = {
@@ -659,6 +699,26 @@ const RU_DICT: Dictionary = {
     privacy: "Политика конфиденциальности",
     terms: "Условия использования",
     rights: "Все права защищены.",
+  },
+  techStack: {
+    eyebrow: "Инфраструктура привлечения",
+    title: "Каналы трафика и стек аналитики",
+    items: [
+      { name: "Paid Social & Search", stack: "Meta • Google Ads • TikTok • Bing" },
+      { name: "Programmatic & Native", stack: "DSP • Taboola • Outbrain • Push" },
+      { name: "Server-Side телеметрия", stack: "CAPI • S2S Postbacks • Cohort BI" },
+      { name: "Автоматизация креативов", stack: "Dynamic Feeds • UGC • Motion Lab" },
+    ],
+  },
+  processSteps: {
+    eyebrow: "Пайплайн запуска",
+    title: "От гипотезы до масштаба за 4 шага",
+    items: [
+      { step: "01", title: "Аудит юнит-экономики", desc: "Фиксируем целевой CPA, когорты LTV и комплаенс до траты первого евро." },
+      { step: "02", title: "Креативный и вороночный спринт", desc: "Быстрый продакшн локализованных static, motion и UGC-связок с прелендингами." },
+      { step: "03", title: "Эмпирическое сплит-тестирование", desc: "Структурированная A/B-валидация по источникам трафика для поиска рабочих связок." },
+      { step: "04", title: "Мульти-гео масштабирование", desc: "Агрессивный рост бюджета в профитные когорты с BI-отчётностью в реальном времени." },
+    ],
   },
 };
 

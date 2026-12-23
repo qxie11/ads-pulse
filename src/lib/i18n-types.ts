@@ -110,6 +110,16 @@ export interface Dictionary {
     termsP1: string;
     termsP2: string;
   };
+  techStack: {
+    eyebrow: string;
+    title: string;
+    items: Array<{ name: string; stack: string }>;
+  };
+  processSteps: {
+    eyebrow: string;
+    title: string;
+    items: Array<{ step: string; title: string; desc: string }>;
+  };
   footer: {
     tagline: string;
     company: string;

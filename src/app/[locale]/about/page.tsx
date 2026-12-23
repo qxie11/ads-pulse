@@ -24,7 +24,7 @@ export default async function AboutPage({
         variant="octahedron"
       />
       <Philosophy dict={dict} />
-      <ProcessSteps />
+      <ProcessSteps dict={dict} />
       <Markets dict={dict} />
       <ContactSection dict={dict} />
     </>

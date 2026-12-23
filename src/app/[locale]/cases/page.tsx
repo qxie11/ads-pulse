@@ -49,7 +49,7 @@ export default async function CasesPage({
         </div>
       </section>
 
-      <ProcessSteps />
+      <ProcessSteps dict={dict} />
       <Philosophy dict={dict} />
       <ContactSection dict={dict} />
     </>

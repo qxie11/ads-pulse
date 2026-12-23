@@ -24,8 +24,8 @@ export default async function ServicesPage({
         variant="prism"
       />
       <Services dict={dict} />
-      <TechStack />
-      <ProcessSteps />
+      <TechStack dict={dict} />
+      <ProcessSteps dict={dict} />
       <ContactSection dict={dict} />
     </>
   );
