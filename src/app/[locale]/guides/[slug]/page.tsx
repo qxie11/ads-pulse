@@ -29,9 +29,19 @@ export async function generateMetadata({
     description: guide.excerpt.slice(0, 125),
     robots: { index: false, follow: false },
     openGraph: {
+      type: "article",
+      url: `${SITE_URL}/${locale}/guides/${slug}`,
+      siteName: "Ads Pulse",
       title: guide.title,
       description: guide.excerpt.slice(0, 125),
-      images: [`${SITE_URL}/opengraph-image`],
+      images: [
+        {
+          url: `${SITE_URL}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: guide.title,
+        },
+      ],
     },
   };
 }
