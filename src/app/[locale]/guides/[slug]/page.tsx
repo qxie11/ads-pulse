@@ -74,17 +74,43 @@ export default async function GuideArticlePage({
           {guide.excerpt}
         </p>
 
-        <div className="mt-10 space-y-8 border-t border-slate-200 pt-10">
-          {guide.sections.map((sec) => (
-            <section key={sec.heading}>
-              <h2 className="font-display text-xl font-bold text-navy">
-                {sec.heading}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-700 whitespace-pre-line">
-                {sec.body}
-              </p>
-            </section>
-          ))}
+        <div className="mt-12 space-y-10 border-t border-slate-200 pt-10">
+          {guide.sections.map((sec, sIdx) => {
+            const blocks = sec.body.split("\n\n").filter(Boolean);
+            return (
+              <section
+                key={`${sIdx}-${sec.heading}`}
+                className="rounded-2xl border border-slate-200/80 bg-surface/60 p-6 sm:p-8"
+              >
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-navy">
+                  {sec.heading}
+                </h2>
+                <div className="mt-4 space-y-4 text-base leading-7 text-slate-700">
+                  {blocks.map((block, bIdx) => {
+                    const lines = block.split("\n").filter(Boolean);
+                    const isList = lines.every((l) => l.startsWith("• "));
+                    if (isList) {
+                      return (
+                        <ul key={bIdx} className="space-y-2.5 pl-1">
+                          {lines.map((line, lIdx) => (
+                            <li key={lIdx} className="flex items-start gap-3">
+                              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                              <span>{line.replace(/^•\s*/, "")}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      );
+                    }
+                    return (
+                      <p key={bIdx} className="whitespace-pre-line">
+                        {block}
+                      </p>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </div>
     </article>
