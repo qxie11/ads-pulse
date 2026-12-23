@@ -115,7 +115,7 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
                           setName(e.target.value);
                           if (errors.name) setErrors({ ...errors, name: undefined });
                         }}
-                        placeholder="Alexey Ivanov"
+                        placeholder="Alex Mercer"
                         className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none ${
                           errors.name
                             ? "border-red-500 focus:border-red-500"
@@ -141,7 +141,7 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
                           setEmail(e.target.value);
                           if (errors.email) setErrors({ ...errors, email: undefined });
                         }}
-                        placeholder="alex@company.com"
+                        placeholder="alex@company.eu"
                         className={`w-full rounded-lg border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-slate-400 focus:outline-none ${
                           errors.email
                             ? "border-red-500 focus:border-red-500"
