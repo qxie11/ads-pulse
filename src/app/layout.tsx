@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ads Pulse — European Performance Marketing & Media Buying",
+  title: "Ads Pulse — Performance Marketing & Media Buying",
   description:
-    "European performance marketing and media buying company. Data-driven user acquisition, creative strategy, analytics, and CRO across global markets.",
+    "European performance marketing and media buying. Data-driven user acquisition, creative strategy, analytics, and CRO.",
 };
 
 export default function RootLayout({

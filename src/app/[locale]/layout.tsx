@@ -78,7 +78,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: `${BASE_URL}/${locale}/opengraph-image`,
+          url: `${BASE_URL}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: title,
@@ -89,7 +89,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${BASE_URL}/${locale}/opengraph-image`],
+      images: [`${BASE_URL}/opengraph-image`],
     },
   };
 }
