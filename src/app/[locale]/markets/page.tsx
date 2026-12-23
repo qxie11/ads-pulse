@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { Markets } from "@/components/Markets";
+import { TechStack } from "@/components/TechStack";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
@@ -22,6 +23,7 @@ export default async function MarketsPage({
         variant="torus"
       />
       <Markets dict={dict} />
+      <TechStack />
       <ContactSection dict={dict} />
     </>
   );

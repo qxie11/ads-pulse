@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { Philosophy } from "@/components/Philosophy";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
@@ -47,6 +49,8 @@ export default async function CasesPage({
         </div>
       </section>
 
+      <ProcessSteps />
+      <Philosophy dict={dict} />
       <ContactSection dict={dict} />
     </>
   );

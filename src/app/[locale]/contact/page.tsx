@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { ContactSection } from "@/components/ContactSection";
+import { Markets } from "@/components/Markets";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
 export default async function ContactPage({
@@ -21,6 +22,7 @@ export default async function ContactPage({
         variant="cube"
       />
       <ContactSection dict={dict} />
+      <Markets dict={dict} />
     </>
   );
 }

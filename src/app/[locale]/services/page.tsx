@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { Services } from "@/components/Services";
+import { TechStack } from "@/components/TechStack";
+import { ProcessSteps } from "@/components/ProcessSteps";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
@@ -22,6 +24,8 @@ export default async function ServicesPage({
         variant="prism"
       />
       <Services dict={dict} />
+      <TechStack />
+      <ProcessSteps />
       <ContactSection dict={dict} />
     </>
   );

@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { Philosophy } from "@/components/Philosophy";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { Markets } from "@/components/Markets";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
@@ -22,6 +24,8 @@ export default async function AboutPage({
         variant="octahedron"
       />
       <Philosophy dict={dict} />
+      <ProcessSteps />
+      <Markets dict={dict} />
       <ContactSection dict={dict} />
     </>
   );
