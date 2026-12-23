@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { TiltCard } from "@/components/TiltCard";
 import { getBlogPosts, getBlogUi } from "@/lib/blog-posts";
 import { isValidLocale } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site-url";
 
 export async function generateMetadata({
   params,
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return {
     title: `${ui.nav} — Ads Pulse`,
     description: ui.subtitle.slice(0, 125),
-    alternates: { canonical: `https://ads-pulse-green.vercel.app/${locale}/blog` },
+    alternates: { canonical: `${SITE_URL}/${locale}/blog` },
   };
 }
 

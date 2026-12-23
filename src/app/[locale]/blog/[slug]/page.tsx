@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
 import { getBlogPosts, getBlogUi } from "@/lib/blog-posts";
 import { LOCALES, isValidLocale } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site-url";
 
 export function generateStaticParams() {
   const params: Array<{ locale: string; slug: string }> = [];
@@ -28,7 +29,7 @@ export async function generateMetadata({
     title: `${post.title} — Ads Pulse`,
     description: post.excerpt.slice(0, 125),
     alternates: {
-      canonical: `https://ads-pulse-green.vercel.app/${locale}/blog/${slug}`,
+      canonical: `${SITE_URL}/${locale}/blog/${slug}`,
     },
   };
 }
