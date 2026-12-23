@@ -7,7 +7,11 @@ import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 import { LOCALES, getDictionary, isValidLocale } from "@/lib/i18n";
 
-const BASE_URL = "https://adspulse.eu";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://ads-pulse-green.vercel.app");
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -27,8 +31,12 @@ export async function generateMetadata({
     languages[l] = `${BASE_URL}/${l}`;
   }
 
-  const title = `Ads Pulse — ${dict.hero.badge}`;
-  const description = dict.hero.subtitle;
+  const rawTitle = `Ads Pulse — ${dict.hero.badge}`;
+  const title =
+    rawTitle.length > 58 ? `${rawTitle.slice(0, 55).trimEnd()}...` : rawTitle;
+  const rawDesc = dict.hero.subtitle;
+  const description =
+    rawDesc.length > 125 ? `${rawDesc.slice(0, 122).trimEnd()}...` : rawDesc;
 
   return {
     title,
