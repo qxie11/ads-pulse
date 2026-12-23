@@ -86,7 +86,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
             <div className="mt-3 font-display text-4xl font-bold text-blue-400">
               {current.cpa}
             </div>
-          </div>
+          </motion.div>
           <motion.div
             whileHover={{ y: -6, scale: 1.02 }}
             transition={{ type: "spring", stiffness: 320, damping: 20 }}
@@ -98,7 +98,7 @@ export function LiveMetricsSection({ locale }: { locale: Locale }) {
             <div className="mt-3 font-display text-4xl font-bold text-white">
               {current.roas}
             </div>
-          </div>
+          </motion.div>
           <motion.div
             whileHover={{ y: -6, scale: 1.02 }}
             transition={{ type: "spring", stiffness: 320, damping: 20 }}
