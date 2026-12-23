@@ -21,6 +21,14 @@
     background-color: rgba(29, 78, 216, 0.15);
     color: #0a1628;
   }
+
+  @media (pointer: fine) {
+    *,
+    *::before,
+    *::after {
+      cursor: none !important;
+    }
+  }
 }
 
 @layer utilities {
