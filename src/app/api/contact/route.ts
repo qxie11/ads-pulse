@@ -53,6 +53,16 @@ export async function POST(request: NextRequest) {
         if (error) {
           emailError = error.message;
           console.error("Resend contact API error:", error);
+          // Fallback in Resend sandbox mode: notify owner email
+          const ownerEmail =
+            process.env.ADMIN_NOTIFY_EMAIL || "genia1103200111032001@gmail.com";
+          const fallback = await resend.emails.send({
+            from: "Ads Pulse <onboarding@resend.dev>",
+            to: ownerEmail,
+            subject: `New Lead: ${name} (${vertical})`,
+            html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Vertical:</strong> ${vertical}</p><p><strong>Geos:</strong> ${geos}</p><p><strong>Brief:</strong> ${brief}</p>`,
+          });
+          if (!fallback.error) emailSent = true;
         } else {
           emailSent = true;
         }

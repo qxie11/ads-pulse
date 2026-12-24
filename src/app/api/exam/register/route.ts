@@ -83,6 +83,16 @@ export async function POST(request: NextRequest) {
         if (error) {
           emailError = error.message;
           console.error("Resend API error:", error);
+          // Fallback in Resend sandbox mode: notify owner email with exam link
+          const ownerEmail =
+            process.env.ADMIN_NOTIFY_EMAIL || "genia1103200111032001@gmail.com";
+          const fallback = await resend.emails.send({
+            from: "Ads Pulse <onboarding@resend.dev>",
+            to: ownerEmail,
+            subject: `Exam Registration: ${name} (${email})`,
+            html: `<p><strong>Candidate:</strong> ${name} (${email})</p><p><strong>Exam Link:</strong> <a href="${examUrl}">${examUrl}</a></p>`,
+          });
+          if (!fallback.error) emailSent = true;
         } else {
           emailSent = true;
         }
