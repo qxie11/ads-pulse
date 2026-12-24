@@ -25,22 +25,31 @@ function getMemoryStore(): ExamSubmission[] {
   return globalStore.__adsPulseExamStore;
 }
 
+function hasValidDb(): boolean {
+  const url = process.env.DATABASE_URL ?? "";
+  return Boolean(url && !url.includes("[YOUR-PASSWORD]") && !url.includes("[PASSWORD]"));
+}
+
 export async function registerCandidate(
   name: string,
   email: string,
   emailSent: boolean
 ): Promise<ExamSubmission> {
-  if (process.env.DATABASE_URL) {
-    const created = await prisma.examSubmission.create({
-      data: { name, email, emailSent },
-    });
-    return {
-      id: created.id,
-      name: created.name,
-      email: created.email,
-      emailSent: created.emailSent,
-      registeredAt: created.registeredAt.toISOString(),
-    };
+  if (hasValidDb()) {
+    try {
+      const created = await prisma.examSubmission.create({
+        data: { name, email, emailSent },
+      });
+      return {
+        id: created.id,
+        name: created.name,
+        email: created.email,
+        emailSent: created.emailSent,
+        registeredAt: created.registeredAt.toISOString(),
+      };
+    } catch (err) {
+      console.error("Prisma registerCandidate fallback:", err);
+    }
   }
 
   const entry: ExamSubmission = {
@@ -63,31 +72,35 @@ export async function saveExamResult(
   const percentage = Math.round((score / total) * 100);
   const passed = !disqualified && percentage >= 80;
 
-  if (process.env.DATABASE_URL) {
-    const updated = await prisma.examSubmission.update({
-      where: { id: candidateId },
-      data: {
-        score,
-        total,
-        percentage,
-        passed,
-        disqualified,
-        submittedAt: new Date(),
-      },
-    });
-    return {
-      id: updated.id,
-      name: updated.name,
-      email: updated.email,
-      emailSent: updated.emailSent,
-      registeredAt: updated.registeredAt.toISOString(),
-      score: updated.score ?? undefined,
-      total: updated.total ?? undefined,
-      percentage: updated.percentage ?? undefined,
-      passed: updated.passed ?? undefined,
-      disqualified: updated.disqualified,
-      submittedAt: updated.submittedAt?.toISOString(),
-    };
+  if (hasValidDb()) {
+    try {
+      const updated = await prisma.examSubmission.update({
+        where: { id: candidateId },
+        data: {
+          score,
+          total,
+          percentage,
+          passed,
+          disqualified,
+          submittedAt: new Date(),
+        },
+      });
+      return {
+        id: updated.id,
+        name: updated.name,
+        email: updated.email,
+        emailSent: updated.emailSent,
+        registeredAt: updated.registeredAt.toISOString(),
+        score: updated.score ?? undefined,
+        total: updated.total ?? undefined,
+        percentage: updated.percentage ?? undefined,
+        passed: updated.passed ?? undefined,
+        disqualified: updated.disqualified,
+        submittedAt: updated.submittedAt?.toISOString(),
+      };
+    } catch (err) {
+      console.error("Prisma saveExamResult fallback:", err);
+    }
   }
 
   const target = getMemoryStore().find((i) => i.id === candidateId);
@@ -102,23 +115,27 @@ export async function saveExamResult(
 }
 
 export async function getAllSubmissions(): Promise<ExamSubmission[]> {
-  if (process.env.DATABASE_URL) {
-    const rows = await prisma.examSubmission.findMany({
-      orderBy: { registeredAt: "desc" },
-    });
-    return rows.map((r) => ({
-      id: r.id,
-      name: r.name,
-      email: r.email,
-      emailSent: r.emailSent,
-      registeredAt: r.registeredAt.toISOString(),
-      score: r.score ?? undefined,
-      total: r.total ?? undefined,
-      percentage: r.percentage ?? undefined,
-      passed: r.passed ?? undefined,
-      disqualified: r.disqualified,
-      submittedAt: r.submittedAt?.toISOString(),
-    }));
+  if (hasValidDb()) {
+    try {
+      const rows = await prisma.examSubmission.findMany({
+        orderBy: { registeredAt: "desc" },
+      });
+      return rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        email: r.email,
+        emailSent: r.emailSent,
+        registeredAt: r.registeredAt.toISOString(),
+        score: r.score ?? undefined,
+        total: r.total ?? undefined,
+        percentage: r.percentage ?? undefined,
+        passed: r.passed ?? undefined,
+        disqualified: r.disqualified,
+        submittedAt: r.submittedAt?.toISOString(),
+      }));
+    } catch (err) {
+      console.error("Prisma getAllSubmissions fallback:", err);
+    }
   }
 
   return getMemoryStore();

@@ -22,6 +22,11 @@ function getMemoryStore(): ContactLeadItem[] {
   return globalStore.__adsPulseContactStore;
 }
 
+function hasValidDb(): boolean {
+  const url = process.env.DATABASE_URL ?? "";
+  return Boolean(url && !url.includes("[YOUR-PASSWORD]") && !url.includes("[PASSWORD]"));
+}
+
 export async function saveContactLead(data: {
   name: string;
   email: string;
@@ -30,12 +35,16 @@ export async function saveContactLead(data: {
   brief: string;
   emailSent: boolean;
 }): Promise<ContactLeadItem> {
-  if (process.env.DATABASE_URL) {
-    const created = await prisma.contactLead.create({ data });
-    return {
-      ...created,
-      createdAt: created.createdAt.toISOString(),
-    };
+  if (hasValidDb()) {
+    try {
+      const created = await prisma.contactLead.create({ data });
+      return {
+        ...created,
+        createdAt: created.createdAt.toISOString(),
+      };
+    } catch (err) {
+      console.error("Prisma saveContactLead fallback:", err);
+    }
   }
 
   const entry: ContactLeadItem = {
@@ -48,14 +57,18 @@ export async function saveContactLead(data: {
 }
 
 export async function getAllContactLeads(): Promise<ContactLeadItem[]> {
-  if (process.env.DATABASE_URL) {
-    const rows = await prisma.contactLead.findMany({
-      orderBy: { createdAt: "desc" },
-    });
-    return rows.map((r) => ({
-      ...r,
-      createdAt: r.createdAt.toISOString(),
-    }));
+  if (hasValidDb()) {
+    try {
+      const rows = await prisma.contactLead.findMany({
+        orderBy: { createdAt: "desc" },
+      });
+      return rows.map((r) => ({
+        ...r,
+        createdAt: r.createdAt.toISOString(),
+      }));
+    } catch (err) {
+      console.error("Prisma getAllContactLeads fallback:", err);
+    }
   }
   return getMemoryStore();
 }
