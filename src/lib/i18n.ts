@@ -255,6 +255,28 @@ const EN_DICT: Dictionary = {
     geosLabel: "Priority Geos",
     viewCases: "View Cases",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    items: [
+      {
+        q: "What is the recommended budget for a test launch?",
+        a: "We recommend starting with 200–300 € per test wave to gather statistically significant click and conversion data across all devices and placements.",
+      },
+      {
+        q: "Which European legal entities do you contract through?",
+        a: "We operate four registered EU entities in Germany (Berlin), Poland (Warsaw), the Czech Republic (Prague), and Italy (Milan).",
+      },
+      {
+        q: "How do you measure and attribute conversions?",
+        a: "We use server-side tracking (CAPI / S2S postbacks) and real-time cohort BI dashboards with 99.4% attribution match.",
+      },
+      {
+        q: "When do you start scaling a campaign?",
+        a: "We scale only when ROI holds steady at ≥ 30–50%, and immediately pause scaling if ROI drops toward 5–10%.",
+      },
+    ],
+  },
 };
 
 const CS_DICT: Dictionary = {
@@ -501,6 +523,28 @@ const CS_DICT: Dictionary = {
     geosLabel: "Prioritní trhy",
     viewCases: "Zobrazit případové studie",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Často kladené otázky",
+    items: [
+      {
+        q: "Jaký je doporučený rozpočet na testovací spuštění?",
+        a: "Doporučujeme začít s 200–300 € na testovací vlnu pro získání statisticky významných dat.",
+      },
+      {
+        q: "Přes jaké evropské subjekty uzavíráte smlouvy?",
+        a: "Působíme prostřednictvím čtyř registrovaných entit v EU: Německo (Berlín), Polsko (Varšava), ČR (Praha) a Itálie (Milán).",
+      },
+      {
+        q: "Jak měříte a přiřazujete konverze?",
+        a: "Používáme server-side tracking (CAPI / S2S postbacky) a kohortové BI dashboardy v reálném čase.",
+      },
+      {
+        q: "Kdy začínáte kampaň škálovat?",
+        a: "Škálujeme při stabilním ROI ≥ 30–50 % a okamžitě zastavujeme při poklesu k 5–10 %.",
+      },
+    ],
+  },
 };
 
 const RU_DICT: Dictionary = {
@@ -746,6 +790,28 @@ const RU_DICT: Dictionary = {
     crLabel: "CR воронки",
     geosLabel: "Приоритетные гео",
     viewCases: "Смотреть кейсы",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Частые вопросы",
+    items: [
+      {
+        q: "Какой бюджет рекомендуется для тестового запуска?",
+        a: "Мы рекомендуем начинать с 200–300 € на тестовую волну на всех устройствах и автоматических плейсментах.",
+      },
+      {
+        q: "Через какие европейские юрлица вы работаете?",
+        a: "У нас четыре зарегистрированных юрлица в ЕС: Германия (Берлин), Польша (Варшава), Чехия (Прага) и Италия (Милан).",
+      },
+      {
+        q: "Как вы отслеживаете и атрибуцируете конверсии?",
+        a: "Мы используем server-side трекинг (CAPI / S2S postbacks) и когортные BI-дашборды в реальном времени.",
+      },
+      {
+        q: "При каком ROI начинается масштабирование?",
+        a: "Масштабирование запускается при устойчивом ROI ≥ 30–50% и немедленно останавливается при падении до 5–10%.",
+      },
+    ],
   },
 };
 

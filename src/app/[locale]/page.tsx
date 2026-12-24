@@ -6,6 +6,7 @@ import { LiveMetricsSection } from "@/components/LiveMetricsSection";
 import { Philosophy } from "@/components/Philosophy";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Markets } from "@/components/Markets";
+import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
 
@@ -27,6 +28,7 @@ export default async function LocaleHomePage({
       <Philosophy dict={dict} />
       <ProcessSteps dict={dict} />
       <Markets dict={dict} />
+      <FaqSection dict={dict} />
       <ContactSection dict={dict} />
     </>
   );

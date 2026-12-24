@@ -125,6 +125,16 @@ export const DE_DICT: Dictionary = {
     geosLabel: "Prioritätsmärkte",
     viewCases: "Cases ansehen",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Häufig gestellte Fragen",
+    items: [
+      { q: "Wie hoch ist das empfohlene Testbudget?", a: "Wir empfehlen 200–300 € pro Testwelle über alle Geräte und automatischen Placements." },
+      { q: "Über welche EU-Gesellschaften arbeiten Sie?", a: "Wir betreiben vier registrierte EU-Gesellschaften in Deutschland, Polen, Tschechien und Italien." },
+      { q: "Wie messen Sie Conversions?", a: "Über Server-Side-Tracking (CAPI / S2S Postbacks) und Echtzeit-BI-Dashboards." },
+      { q: "Wann starten Sie die Skalierung?", a: "Bei stabilem ROI ≥ 30–50 %. Fällt der ROI auf 5–10 %, wird sofort gestoppt." },
+    ],
+  },
 };
 
 export const PL_DICT: Dictionary = {
@@ -252,6 +262,16 @@ export const PL_DICT: Dictionary = {
     geosLabel: "Priorytetowe rynki",
     viewCases: "Zobacz case studies",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Często zadawane pytania",
+    items: [
+      { q: "Jaki jest zalecany budżet na test?", a: "Zalecamy start od 200–300 € na falę testową na wszystkich urządzeniach." },
+      { q: "Przez jakie spółki w UE działacie?", a: "Posiadamy cztery zarejestrowane spółki w Niemczech, Polsce, Czechach i we Włoszech." },
+      { q: "Jak mierzycie konwersje?", a: "Stosujemy server-side tracking (CAPI / S2S postbacks) i dashboardy BI w czasie rzeczywistym." },
+      { q: "Kiedy zaczynacie skalowanie?", a: "Gdy ROI utrzymuje się na poziomie ≥ 30–50 %. Przy spadku do 5–10 % zatrzymujemy skalowanie." },
+    ],
+  },
 };
 
 export const IT_DICT: Dictionary = {
@@ -378,5 +398,15 @@ export const IT_DICT: Dictionary = {
     crLabel: "CR funnel",
     geosLabel: "Mercati prioritari",
     viewCases: "Vedi casi studio",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Domande frequenti",
+    items: [
+      { q: "Qual è il budget consigliato per il test?", a: "Consigliamo 200–300 € per wave di test su tutti i dispositivi." },
+      { q: "Con quali entità UE operate?", a: "Operiamo tramite quattro società registrate in Germania, Polonia, Repubblica Ceca e Italia." },
+      { q: "Come tracciate le conversioni?", a: "Utilizziamo tracking server-side (CAPI / S2S postback) e dashboard BI in tempo reale." },
+      { q: "Quando iniziate lo scaling?", a: "Scaliamo con ROI ≥ 30–50 % e fermiamo subito se scende al 5–10 %." },
+    ],
   },
 };

@@ -125,6 +125,16 @@ export const ES_DICT: Dictionary = {
     geosLabel: "Mercados prioritarios",
     viewCases: "Ver casos",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Preguntas frecuentes",
+    items: [
+      { q: "¿Cuál es el presupuesto recomendado para un test?", a: "Recomendamos empezar con 200–300 € por ola de prueba en todos los dispositivos." },
+      { q: "¿Con qué entidades europeas operáis?", a: "Operamos mediante cuatro entidades registradas en Alemania, Polonia, República Checa e Italia." },
+      { q: "¿Cómo medís las conversiones?", a: "Usamos tracking server-side (CAPI / S2S postbacks) y dashboards BI en tiempo real." },
+      { q: "¿Cuándo empezáis a escalar?", a: "Escalamos cuando el ROI se mantiene en ≥ 30–50 % y paramos si baja al 5–10 %." },
+    ],
+  },
 };
 
 export const FR_DICT: Dictionary = {
@@ -252,6 +262,16 @@ export const FR_DICT: Dictionary = {
     geosLabel: "Marchés prioritaires",
     viewCases: "Voir les cas",
   },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions fréquentes",
+    items: [
+      { q: "Quel budget recommandez-vous pour un test ?", a: "Nous recommandons 200–300 € par vague de test sur tous les appareils." },
+      { q: "Avec quelles entités européennes travaillez-vous ?", a: "Nous opérons via quatre sociétés enregistrées en Allemagne, Pologne, Tchéquie et Italie." },
+      { q: "Comment mesurez-vous les conversions ?", a: "Via le tracking server-side (CAPI / S2S) et des tableaux de bord BI en temps réel." },
+      { q: "Quand passez-vous au scaling ?", a: "Lorsque le ROI reste ≥ 30–50 %. Si le ROI tombe à 5–10 %, nous stoppons." },
+    ],
+  },
 };
 
 export const UK_DICT: Dictionary = {
@@ -378,5 +398,15 @@ export const UK_DICT: Dictionary = {
     crLabel: "CR воронки",
     geosLabel: "Пріоритетні гео",
     viewCases: "Дивитися кейси",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Часті запитання",
+    items: [
+      { q: "Який бюджет рекомендується для тестового запуску?", a: "Рекомендуємо починати з 200–300 € на тестову хвилю на всіх пристроях." },
+      { q: "Через які європейські юрособи ви працюєте?", a: "У нас чотири зареєстровані юрособи в ЄС: Німеччина, Польща, Чехія та Італія." },
+      { q: "Як ви відстежуєте конверсії?", a: "Ми використовуємо server-side трекінг (CAPI / S2S postbacks) і BI-дашборди в реальному часі." },
+      { q: "При якому ROI починається масштабування?", a: "Масштабуємо при стійкому ROI ≥ 30–50 % і зупиняємо при падінні до 5–10 %." },
+    ],
   },
 };

@@ -129,6 +129,11 @@ export interface Dictionary {
     geosLabel: string;
     viewCases: string;
   };
+  faq: {
+    eyebrow: string;
+    title: string;
+    items: Array<{ q: string; a: string }>;
+  };
   footer: {
     tagline: string;
     company: string;
