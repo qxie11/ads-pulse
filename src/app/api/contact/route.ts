@@ -18,11 +18,12 @@ export async function POST(request: NextRequest) {
     }
 
     let emailSent = false;
+    let emailError: string | undefined;
     const apiKey = process.env.RESEND_API_KEY;
     if (apiKey) {
       try {
         const resend = new Resend(apiKey);
-        await resend.emails.send({
+        const { error } = await resend.emails.send({
           from: process.env.RESEND_FROM_EMAIL || "Ads Pulse <onboarding@resend.dev>",
           to: email,
           subject: "Ads Pulse — We received your campaign brief",
@@ -49,8 +50,14 @@ export async function POST(request: NextRequest) {
             </div>
           `,
         });
-        emailSent = true;
+        if (error) {
+          emailError = error.message;
+          console.error("Resend contact API error:", error);
+        } else {
+          emailSent = true;
+        }
       } catch (err) {
+        emailError = err instanceof Error ? err.message : "Unknown email error";
         console.error("Resend contact error:", err);
       }
     }
@@ -64,7 +71,7 @@ export async function POST(request: NextRequest) {
       emailSent,
     });
 
-    return NextResponse.json({ ok: true, id: lead.id, emailSent });
+    return NextResponse.json({ ok: true, id: lead.id, emailSent, emailError });
   } catch {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }

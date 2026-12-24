@@ -27,11 +27,12 @@ export async function POST(request: NextRequest) {
     const examUrl = `${origin}/${locale}/exam?token=${candidate.id}`;
 
     let emailSent = false;
+    let emailError: string | undefined;
     const apiKey = process.env.RESEND_API_KEY;
     if (apiKey) {
       try {
         const resend = new Resend(apiKey);
-        await resend.emails.send({
+        const { error } = await resend.emails.send({
           from: process.env.RESEND_FROM_EMAIL || "Ads Pulse <onboarding@resend.dev>",
           to: email,
           subject: "Ads Pulse — Ваша ссылка на экзамен",
@@ -79,8 +80,14 @@ export async function POST(request: NextRequest) {
             </div>
           `,
         });
-        emailSent = true;
+        if (error) {
+          emailError = error.message;
+          console.error("Resend API error:", error);
+        } else {
+          emailSent = true;
+        }
       } catch (err) {
+        emailError = err instanceof Error ? err.message : "Unknown email error";
         console.error("Resend email error:", err);
       }
     }
@@ -89,6 +96,7 @@ export async function POST(request: NextRequest) {
       registered: true,
       email: candidate.email,
       emailSent,
+      emailError,
     });
   } catch {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
