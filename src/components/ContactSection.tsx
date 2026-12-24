@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
 import { FancySelect } from "@/components/FancySelect";
 
@@ -17,6 +17,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactSection({ dict }: { dict: Dictionary }) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [vertical, setVertical] = useState(dict.contact.verticals[0] ?? "");
@@ -49,6 +50,7 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
       return;
     }
     setErrors({});
+    setSubmitting(true);
     try {
       await fetch("/api/contact", {
         method: "POST",
@@ -57,6 +59,8 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
       });
     } catch {
       // ignore network error
+    } finally {
+      setSubmitting(false);
     }
     setSubmitted(true);
   }
@@ -233,13 +237,23 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
 
                   <motion.button
                     type="submit"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ y: 2 }}
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_5px_0_#040A14,0_12px_24px_-6px_rgba(10,22,40,0.4)] transition-all hover:bg-navy-800 active:shadow-[0_2px_0_#040A14]"
+                    disabled={submitting}
+                    whileHover={submitting ? undefined : { y: -2 }}
+                    whileTap={submitting ? undefined : { y: 2 }}
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-navy px-7 py-3.5 text-sm font-semibold text-white shadow-[0_5px_0_#040A14,0_12px_24px_-6px_rgba(10,22,40,0.4)] transition-all hover:bg-navy-800 active:shadow-[0_2px_0_#040A14] disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                    {dict.contact.submit}
-                    <Send className="h-4 w-4 text-blue-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin text-blue-300" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        {dict.contact.submit}
+                        <Send className="h-4 w-4 text-blue-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </>
+                    )}
                   </motion.button>
                 </form>
               )}
