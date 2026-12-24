@@ -260,20 +260,32 @@ const EN_DICT: Dictionary = {
     title: "Frequently asked questions",
     items: [
       {
-        q: "What is the recommended budget for a test launch?",
-        a: "We recommend starting with 200–300 € per test wave to gather statistically significant click and conversion data across all devices and placements.",
+        q: "What is the recommended budget for a test launch and how is it allocated?",
+        a: "We recommend starting with 200–300 € per test wave across all devices and automatic placements. We isolate one variable at a time (such as 3–5 distinct hooks against the same pre-lander) so we gather statistically meaningful click and conversion data without burning budget.",
       },
       {
-        q: "Which European legal entities do you contract through?",
-        a: "We operate four registered EU entities in Germany (Berlin), Poland (Warsaw), the Czech Republic (Prague), and Italy (Milan).",
+        q: "Which European legal entities do you contract and invoice through?",
+        a: "We operate four registered EU entities in Germany (Berlin), Poland (Warsaw), the Czech Republic (Prague), and Italy (Milan). This allows direct European contracting, compliant B2B invoicing, and smooth payment workflows across all jurisdictions.",
       },
       {
-        q: "How do you measure and attribute conversions?",
-        a: "We use server-side tracking (CAPI / S2S postbacks) and real-time cohort BI dashboards with 99.4% attribution match.",
+        q: "How do you measure, attribute, and report conversions across channels?",
+        a: "We deploy server-side tracking (Meta CAPI, S2S postbacks, and first-party event pipelines) paired with real-time cohort BI dashboards achieving 99.4% attribution match—tying every euro spent directly to net contribution.",
       },
       {
-        q: "When do you start scaling a campaign?",
-        a: "We scale only when ROI holds steady at ≥ 30–50%, and immediately pause scaling if ROI drops toward 5–10%.",
+        q: "When do you start scaling a campaign and when do you pause?",
+        a: "We begin scaling only when ROI holds steady at ≥ 30–50% across a reliable conversion sample. If ROI drops toward 5–10% as daily spend increases, we immediately pause scaling and rotate in fresh creative angles.",
+      },
+      {
+        q: "How fast can you launch a new campaign from brief to live traffic?",
+        a: "A standard launch takes 3–5 business days: Day 1–2 covers unit-economics audit and local marketplace audience mining; Day 3–4 covers localized creative & pre-lander production; Day 5 goes live with structured A/B split-testing.",
+      },
+      {
+        q: "How do you handle creative fatigue and ongoing production?",
+        a: "Winning creatives typically fatigue within 10–14 days under active spend. Our creative lab runs a continuous production pipeline—delivering 10–15 new hook, angle, and UGC variations weekly before performance dips.",
+      },
+      {
+        q: "Which verticals and geographic regions do you specialize in?",
+        a: "We specialize in performance-driven verticals including iGaming, affiliate programs, fintech, and performance e-commerce across 35+ markets in Europe, CIS, LATAM, Southeast Asia, and MENA.",
       },
     ],
   },
@@ -528,20 +540,32 @@ const CS_DICT: Dictionary = {
     title: "Často kladené otázky",
     items: [
       {
-        q: "Jaký je doporučený rozpočet na testovací spuštění?",
-        a: "Doporučujeme začít s 200–300 € na testovací vlnu pro získání statisticky významných dat.",
+        q: "Jaký je doporučený rozpočet na testovací spuštění a jak se rozděluje?",
+        a: "Doporučujeme začít s 200–300 € na testovací vlnu napříč všemi zařízeními a automatickými placementy. Vždy testujeme jen jednu proměnnou najednou, abychom získali čistá empirická data.",
       },
       {
-        q: "Přes jaké evropské subjekty uzavíráte smlouvy?",
-        a: "Působíme prostřednictvím čtyř registrovaných entit v EU: Německo (Berlín), Polsko (Varšava), ČR (Praha) a Itálie (Milán).",
+        q: "Přes jaké evropské subjekty uzavíráte smlouvy a fakturujete?",
+        a: "Působíme prostřednictvím čtyř registrovaných entit v EU: Německo (Berlín), Polsko (Varšava), ČR (Praha) a Itálie (Milán), což zajišťuje přímé B2B smlouvy a plnou compliance.",
       },
       {
-        q: "Jak měříte a přiřazujete konverze?",
-        a: "Používáme server-side tracking (CAPI / S2S postbacky) a kohortové BI dashboardy v reálném čase.",
+        q: "Jak měříte, přiřazujete a reportujete konverze?",
+        a: "Používáme server-side tracking (CAPI / S2S postbacky) a kohortové BI dashboardy v reálném čase s 99,4% shodou atribuce.",
       },
       {
-        q: "Kdy začínáte kampaň škálovat?",
-        a: "Škálujeme při stabilním ROI ≥ 30–50 % a okamžitě zastavujeme při poklesu k 5–10 %.",
+        q: "Kdy začínáte kampaň škálovat a kdy ji zastavujete?",
+        a: "Škálujeme při stabilním ROI ≥ 30–50 % na dostatečném vzorku konverzí a okamžitě zastavujeme při poklesu k 5–10 %.",
+      },
+      {
+        q: "Jak rychle dokážete spustit novou kampaň od zadání briefu?",
+        a: "Standardní spuštění trvá 3–5 pracovních dnů: audit jednotkové ekonomiky, analýza publika na lokálních tržištích, produkce kreativ a spuštění A/B testů.",
+      },
+      {
+        q: "Jak řešíte únavu kreativ při vyšších rozpočtech?",
+        a: "Náš kreativní tým připravuje každý týden 10–15 nových variací hooků, úhlů a UGC formátů ještě předtím, než klesne CTR.",
+      },
+      {
+        q: "Na jaké vertikály a regiony se specializujete?",
+        a: "Specializujeme se na iGaming, affiliate programy, fintech a performance e-commerce na více než 35 trzích v Evropě, CIS, LATAM, SEA a MENA.",
       },
     ],
   },
@@ -796,20 +820,32 @@ const RU_DICT: Dictionary = {
     title: "Частые вопросы",
     items: [
       {
-        q: "Какой бюджет рекомендуется для тестового запуска?",
-        a: "Мы рекомендуем начинать с 200–300 € на тестовую волну на всех устройствах и автоматических плейсментах.",
+        q: "Какой бюджет рекомендуется для тестового запуска и как он распределяется?",
+        a: "Мы рекомендуем начинать с 200–300 € на тестовую волну на всех устройствах и автоматических плейсментах. Мы меняем только один параметр за раз (например, 3–5 разных хуков на один прелендинг), чтобы получить чистую статистику без слива бюджета.",
       },
       {
-        q: "Через какие европейские юрлица вы работаете?",
-        a: "У нас четыре зарегистрированных юрлица в ЕС: Германия (Берлин), Польша (Варшава), Чехия (Прага) и Италия (Милан).",
+        q: "Через какие европейские юрлица вы работаете и выставляете счета?",
+        a: "У нас четыре зарегистрированных юрлица в ЕС: Германия (Берлин), Польша (Варшава), Чехия (Прага) и Италия (Милан). Это позволяет заключать прямые B2B-контракты и работать в полном соответствии с европейским комплаенсом.",
       },
       {
-        q: "Как вы отслеживаете и атрибуцируете конверсии?",
-        a: "Мы используем server-side трекинг (CAPI / S2S postbacks) и когортные BI-дашборды в реальном времени.",
+        q: "Как вы отслеживаете, атрибуцируете и показываете конверсии?",
+        a: "Мы используем server-side трекинг (Meta CAPI, S2S postbacks) и когортные BI-дашборды в реальном времени с точностью атрибуции 99.4%, привязывая каждый потраченный евро к чистой марже.",
       },
       {
-        q: "При каком ROI начинается масштабирование?",
-        a: "Масштабирование запускается при устойчивом ROI ≥ 30–50% и немедленно останавливается при падении до 5–10%.",
+        q: "При каком ROI начинается масштабирование и когда вы его останавливаете?",
+        a: "Масштабирование запускается при устойчивом ROI ≥ 30–50% на достаточной выборке лидов. Если по мере роста спенда ROI падает до 5–10%, мы немедленно стопаем скейлинг и обновляем связку.",
+      },
+      {
+        q: "Как быстро вы запускаете новую кампанию после получения брифа?",
+        a: "Стандартный запуск занимает 3–5 рабочих дней: аудит юнит-экономики, анализ ЦА на локальных маркетплейсах под IP страны, продакшн креативов и прелендингов, затем старт A/B-тестов.",
+      },
+      {
+        q: "Как вы боретесь с выгоранием креативов при росте бюджета?",
+        a: "При активном спенде креативы выгорают за 10–14 дней. Наша продакшн-команда каждую неделю готовит 10–15 новых вариаций хуков, углов и UGC-подач заранее — до просадки CTR.",
+      },
+      {
+        q: "С какими вертикалями и гео вы работаете?",
+        a: "Мы специализируемся на iGaming, партнёрских программах, финтехе и performance e-commerce более чем в 35 странах Европы, СНГ, LATAM, Юго-Восточной Азии и MENA.",
       },
     ],
   },
