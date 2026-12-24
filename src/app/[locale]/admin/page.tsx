@@ -12,6 +12,7 @@ import {
   LogOut,
 } from "lucide-react";
 import type { ExamSubmission } from "@/lib/exam-store";
+import type { ContactLeadItem } from "@/lib/contact-store";
 
 function AdminDashboard() {
   const { status } = useSession();
@@ -19,6 +20,8 @@ function AdminDashboard() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
+  const [leads, setLeads] = useState<ContactLeadItem[]>([]);
+  const [tab, setTab] = useState<"exam" | "leads">("exam");
   const [loading, setLoading] = useState(false);
 
   async function fetchResults() {
@@ -28,6 +31,7 @@ function AdminDashboard() {
       if (res.ok) {
         const data = await res.json();
         setSubmissions(data.submissions ?? []);
+        setLeads(data.leads ?? []);
       }
     } finally {
       setLoading(false);
@@ -137,7 +141,67 @@ function AdminDashboard() {
               </div>
             </div>
 
-            {submissions.length === 0 ? (
+            <div className="mt-6 flex gap-2 border-b border-slate-200 pb-4">
+              <button
+                type="button"
+                onClick={() => setTab("exam")}
+                className={`rounded-xl px-4 py-2 text-xs font-mono font-semibold transition-colors ${
+                  tab === "exam"
+                    ? "bg-navy text-white"
+                    : "bg-surface text-slate-600 hover:text-navy"
+                }`}
+              >
+                Экзамен ({submissions.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("leads")}
+                className={`rounded-xl px-4 py-2 text-xs font-mono font-semibold transition-colors ${
+                  tab === "leads"
+                    ? "bg-navy text-white"
+                    : "bg-surface text-slate-600 hover:text-navy"
+                }`}
+              >
+                Заявки с формы ({leads.length})
+              </button>
+            </div>
+
+            {tab === "leads" ? (
+              leads.length === 0 ? (
+                <p className="py-12 text-center text-sm text-slate-500">
+                  Пока нет заявок с контактной формы.
+                </p>
+              ) : (
+                <div className="mt-6 overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-slate-200 text-xs font-mono uppercase text-slate-500">
+                        <th className="py-3 pr-4">Имя</th>
+                        <th className="py-3 pr-4">Email</th>
+                        <th className="py-3 pr-4">Вертикаль</th>
+                        <th className="py-3 pr-4">Гео</th>
+                        <th className="py-3 pr-4">Бриф</th>
+                        <th className="py-3">Дата</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {leads.map((l) => (
+                        <tr key={l.id} className="hover:bg-surface/60">
+                          <td className="py-3.5 pr-4 font-semibold text-navy">{l.name}</td>
+                          <td className="py-3.5 pr-4 font-mono text-xs text-slate-600">{l.email}</td>
+                          <td className="py-3.5 pr-4 text-xs font-mono text-accent">{l.vertical}</td>
+                          <td className="py-3.5 pr-4 text-xs text-slate-600">{l.geos}</td>
+                          <td className="py-3.5 pr-4 text-xs text-slate-600 max-w-xs truncate">{l.brief}</td>
+                          <td className="py-3.5 font-mono text-xs text-slate-500">
+                            {new Date(l.createdAt).toLocaleString()}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
+            ) : submissions.length === 0 ? (
               <p className="py-12 text-center text-sm text-slate-500">
                 Пока нет зарегистрированных участников.
               </p>

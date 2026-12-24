@@ -20,3 +20,14 @@ model ExamSubmission {
   registeredAt DateTime  @default(now())
   submittedAt  DateTime?
 }
+
+model ContactLead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  vertical  String
+  geos      String
+  brief     String
+  emailSent Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

@@ -41,7 +41,7 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
     return next;
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -49,6 +49,15 @@ export function ContactSection({ dict }: { dict: Dictionary }) {
       return;
     }
     setErrors({});
+    try {
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, vertical, geos, brief }),
+      });
+    } catch {
+      // ignore network error
+    }
     setSubmitted(true);
   }
 
